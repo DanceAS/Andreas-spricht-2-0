@@ -10,6 +10,15 @@ Separate statische Designvorschau mit Übersicht, zwei Detailseiten und Startsei
 
 Originalcover und fehlende Buchdaten werden ausdrücklich als ausstehend gekennzeichnet. Vorhandene grüne/Bordeaux-Seiten und WordPress-Laufzeitquellen wurden nicht geändert. Die Startseiten-Demo rekonstruiert nur den beschriebenen aktuellen Buchbereich; sie ist kein Export der heutigen Live-Seite und wird nicht in WordPress importiert.
 
+## Veröffentlichte Designvorschau
+
+- [Alle Hörbücher](https://danceas.github.io/Andreas-spricht-2-0/bordeaux/portfolio-vorschau/)
+- [Die letzte Vorstellung](https://danceas.github.io/Andreas-spricht-2-0/bordeaux/portfolio-vorschau/die-letzte-vorstellung/)
+- [Watschlawanen](https://danceas.github.io/Andreas-spricht-2-0/bordeaux/portfolio-vorschau/watschlawanen/)
+- [Separater Startseiten-Entwurf – Hörbuchbereich](https://danceas.github.io/Andreas-spricht-2-0/bordeaux/portfolio-vorschau/startseite/#hoerbuecher)
+
+GitHub-Pages-Deployment für Commit `df0e727` erfolgreich: [Workflow-Lauf](https://github.com/DanceAS/Andreas-spricht-2-0/actions/runs/49368844076). Weil die vorhandene Pages-Umgebung nur `main` zulässt, wurden dort ausschließlich die neuen Vorschau-Dateien und eine zusätzliche Kopierzeile veröffentlicht. Kein WordPress-Code, keine bestehenden Vorschauinhalte und kein Live-Hosting geändert. Dieser Deployment-Nachweis ist kein echter Safari- oder WordPress-Integrationstest.
+
 ## Tatsächlich geprüft
 
 - Aktuelle Child-Theme-Quellen gegen sämtliche 17 Dateien im letzten Theme-ZIP 0.3.1 verglichen: identisch. Beide früheren ZIPs sind intern unbeschädigt; daraus folgt keine Eignung als Portfolio-Update.
