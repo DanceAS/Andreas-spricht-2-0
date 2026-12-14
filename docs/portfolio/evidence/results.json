@@ -1,0 +1,97 @@
+{
+  "wordpressTested": false,
+  "coverFilesAvailable": false,
+  "layouts": [
+    {
+      "route": "",
+      "width": 320
+    },
+    {
+      "route": "",
+      "width": 390
+    },
+    {
+      "route": "",
+      "width": 768
+    },
+    {
+      "route": "",
+      "width": 1024
+    },
+    {
+      "route": "",
+      "width": 1440
+    },
+    {
+      "route": "die-letzte-vorstellung/",
+      "width": 320
+    },
+    {
+      "route": "die-letzte-vorstellung/",
+      "width": 390
+    },
+    {
+      "route": "die-letzte-vorstellung/",
+      "width": 768
+    },
+    {
+      "route": "die-letzte-vorstellung/",
+      "width": 1024
+    },
+    {
+      "route": "die-letzte-vorstellung/",
+      "width": 1440
+    },
+    {
+      "route": "watschlawanen/",
+      "width": 320
+    },
+    {
+      "route": "watschlawanen/",
+      "width": 390
+    },
+    {
+      "route": "watschlawanen/",
+      "width": 768
+    },
+    {
+      "route": "watschlawanen/",
+      "width": 1024
+    },
+    {
+      "route": "watschlawanen/",
+      "width": 1440
+    },
+    {
+      "route": "startseite/",
+      "width": 320
+    },
+    {
+      "route": "startseite/",
+      "width": 390
+    },
+    {
+      "route": "startseite/",
+      "width": 768
+    },
+    {
+      "route": "startseite/",
+      "width": 1024
+    },
+    {
+      "route": "startseite/",
+      "width": 1440
+    }
+  ],
+  "audio": [
+    {
+      "route": "die-letzte-vorstellung/",
+      "playPauseSeek": true
+    },
+    {
+      "route": "watschlawanen/",
+      "playPauseSeek": true
+    }
+  ],
+  "links": 32
+}
