@@ -44,6 +44,7 @@ jobs:
             mkdir -p _site/bordeaux/assets
             cp -R bordeaux/assets/. _site/bordeaux/assets/
           fi
+          cp -R bordeaux/portfolio-vorschau _site/bordeaux/
           touch _site/.nojekyll
       - name: Vorschau hochladen
         uses: actions/upload-pages-artifact@v3
