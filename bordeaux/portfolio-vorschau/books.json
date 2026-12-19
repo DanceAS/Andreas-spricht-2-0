@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "die-letzte-vorstellung",
+    "title": "Die letzte Vorstellung",
+    "author": "Simon Harth",
+    "author_url": "https://simon-harth.de/",
+    "speaker": "Andreas Scharrer",
+    "production": null,
+    "genre": "Romantische Kurzgeschichte",
+    "duration": null,
+    "published": "2026-12-14",
+    "cover": "die-letzte-vorstellung-hoerbuch.webp",
+    "description": null,
+    "note": null,
+    "audio": "hoerprobe-letzte-vorstellung.mp3",
+    "platforms": [{"name": "Audible", "url": "https://www.audible.de/pd/Die-letzte-Vorstellung-Hoerbuch/B0HV9Y6CM5"}]
+  },
+  {
+    "slug": "watschlawanen",
+    "title": "Die Geschichte von den Watschlawanen",
+    "author": "Ernst Scharrer",
+    "author_url": null,
+    "speaker": "Andreas Scharrer",
+    "production": null,
+    "genre": "Fantastische Geschichte",
+    "duration": null,
+    "published": null,
+    "cover": "watschlawanen-hoerbuch.webp",
+    "description": null,
+    "note": null,
+    "audio": "hoerprobe-watschlawanen-kapitel-4.mp3",
+    "platforms": [{"name": "Amazon", "url": "https://www.amazon.de/dp/B0DPJNWWDB"}]
+  },
+  {
+    "slug": "dialoge-hoeherer-art",
+    "title": "Dialoge höherer Art",
+    "author": "Ernst Scharrer",
+    "author_url": null,
+    "speaker": "Ernst Scharrer",
+    "production": {"role": "Audiorestaurierung", "name": "Andreas Scharrer"},
+    "genre": null,
+    "duration": null,
+    "published": null,
+    "cover": "dialoge-hoeherer-art-hoerbuch.webp",
+    "description": "Restaurierte Originalaufnahmen von Ernst Scharrer im fränkischen Dialekt.",
+    "note": "Eine besondere Hörbuchproduktion: Mein Vater Ernst Scharrer trägt seine Geschichten selbst im fränkischen Dialekt vor. Für diese Veröffentlichung habe ich seine Originalaufnahmen restauriert und für das Hörbuch aufbereitet. So bleibt nicht nur sein Werk, sondern auch seine unverwechselbare Stimme erhalten.",
+    "audio": null,
+    "platforms": [{"name": "Amazon", "url": "https://www.amazon.de/Dialoge-h%C3%B6herer-Art-H%C3%A4ichera-Franken/dp/B0FSTD7RSQ/"}]
+  }
+]
