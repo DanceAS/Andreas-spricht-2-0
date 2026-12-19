@@ -1,44 +1,52 @@
-# Portfolio – Status der ersten Designstufe
+# Hörbuchportfolio – überarbeiteter Designarbeitsstand zu PR #24
 
 ## Vereinbart
 
-Erweiterung der bestehenden WordPress-Installation, Bestandsschutz, native editierbare Inhalte, ein geprüftes Update-ZIP nach Designfreigabe. Die bestehende Live-Seite wird nicht geändert. Technisches Konzept: [KONZEPT.md](KONZEPT.md).
+Ausschließlich Designvorschau überarbeiten, danach gestalterische Freigabe abwarten. Die Website wird um selbst gesprochene **und** anderweitig produzierte Hörbücher erweitert. Drei veröffentlichte Produktionen, drei Detailseiten, unveränderte Startseiten-Demo mit genau zwei Buchpräsentationen und dem einzelnen Portfolio-Textlink.
+
+Verbindliche Farbfolge: **Creme → Helles Bordeaux → Creme → Dunkles Bordeaux → Creme**, vollbreite Bereiche, bestehende Typografie/Palette. Native bearbeitbare WordPress-Inhalte und ein geprüftes ZIP bleiben das spätere Ziel; [Installationskonzept](KONZEPT.md). Keine Integrationstests oder finale Paketbereitstellung vor Designfreigabe.
 
 ## Umgesetzt
 
-Separate statische Designvorschau mit Übersicht, zwei Detailseiten und Startseiten-Demo. Übersicht zweispaltig, mobil einspaltig; Detailcover links/Informationen rechts bzw. mobil untereinander. Vorhandene Bordeaux-Grundgestaltung, vier unveränderte Navigationspunkte, Autorenlink grau/normal/unterstrichen mit kleinem Pfeil und Bordeaux-Hover, externe Links in neuem Tab. Native HTML-Audioplayer als visuelle Entsprechung der späteren WordPress-Audioblöcke.
+- Neue Übersichtsüberschrift „Meine Hörbuchproduktionen“, Abschnittskennzeichnung „GESCHICHTEN MIT STIMME“ und Claim „Geschichten, erzählt von Menschen für Menschen.“
+- Drei gleich gestaltete Karten: Die letzte Vorstellung, Die Geschichte von den Watschlawanen und Dialoge höherer Art. Autor, Sprecher und gegebenenfalls Produktionsleistung getrennt dargestellt.
+- Drei Detailseiten mit hellem Bordeaux-Einstieg, Coverfläche links/Informationen rechts bzw. mobil untereinander; Creme-Bereich „Über das Hörbuch“/„Reinhören“; dunkler Bezugsquellen-Bereich „DIE GANZE GESCHICHTE“/„Hörbuch erhältlich bei“.
+- Dialoge höherer Art: **Sprecher Ernst Scharrer**, **Audiorestaurierung Andreas Scharrer**. Die vom Betreiber beschriebene Restaurierung und sein persönlicher Hinweis sind übernommen; keine erfundene Inhaltsgeschichte, Dauer oder fremde Hörprobe.
+- Übersicht mit dunklem Kontaktabschluss und den vorgegebenen Texten, Kontaktlink zum bestehenden Kontaktabschnitt der separaten Startseiten-Demo.
+- Mobile quadratische Coverflächen mit 70 % Inhaltsbreite. Bereits vorhandene Farben: Creme `#faf5ee`, helles Bordeaux `#f0e5e3`, dunkles Bordeaux `#591f30`. Bildschatten/Farben und Typografie aus der bisherigen Website.
+- Autorenlink normalgewichtig, grau/unterstrichen, externer SVG-Pfeil, Bordeaux-Hover, neuer Tab. Auf hellem Bordeaux 24 px, damit der bestehende Grauton auch dort ausreichend Kontrast für große Schrift erreicht; keine neue Bordeaux-Abstufung.
+- Die Startseiten-Demo hat weiterhin genau zwei Buchkarten und einen Portfolio-Textlink. Ihr bisheriges CSS ist unverändert nach `home-preview.css` übernommen; im HTML ändert sich ausschließlich diese CSS-Referenz. Hero, Texte, Buchkarten, Navigation und Footer-Markup der Demo werden nicht ersetzt.
+- Neue Übersicht/Details übernehmen Header und Repository-Footer mit aufgelösten relativen Vorschaupfaden. Der zusätzliche bekannte Text „Andreas spielt auch.“ ist mangels verifizierter URL **nur Text**, noch kein fertiger Link. Der vollständige aktuelle Live-Footer ist daher ausdrücklich noch **nicht** nachgewiesen.
+- Vorschau-Daten separat in `books.json`, reproduzierbare Erzeugung durch `scripts/build_portfolio_preview.py`. Dieses Vorschauformat ist keine WordPress-Laufzeitlösung. Später liegen sämtliche Inhalte in nativen Editorblöcken.
 
-Originalcover und fehlende Buchdaten werden ausdrücklich als ausstehend gekennzeichnet. Vorhandene grüne/Bordeaux-Seiten und WordPress-Laufzeitquellen wurden nicht geändert. Die Startseiten-Demo rekonstruiert nur den beschriebenen aktuellen Buchbereich; sie ist kein Export der heutigen Live-Seite und wird nicht in WordPress importiert.
+## Tatsächlich technisch überprüft
 
-## Veröffentlichte Designvorschau
+- Playwright/Chromium auf allen **fünf Routen** bei **320, 390, 600, 768, 1024 und 1440 px**, kein horizontaler Überlauf. Galerie 2 Spalten oberhalb 600 px/1 darunter, identische quadratische Coverflächen und mobil 70 % Breite.
+- Berechnete Farben von Header, Intro, redaktionellem Inhalt, Funktionsbereich und Footer geprüft; die drei Hauptsektionen beginnen bei x=0 und reichen über die gesamte Viewportbreite.
+- Drei Galerieeinträge und korrekte Rollen bei Dialoge höherer Art. Persönlicher Hinweis wörtlich, fehlende Originalstimme führt zu **keinem** Audioelement mit einer Ersatzdatei.
+- Zwei vorhandene Detail-Hörproben: echte Wiedergabe, Pause und Sprung zu 50 % bestanden. Keine automatische Wiedergabe. Die dritte Aufnahme liegt nicht vor und ist folglich nicht geprüft.
+- **43** relative Linkprüfungen erfolgreich; vier unveränderte Menüeinträge, ein Startseiten-Portfolio-Link und zwei Startseiten-Buchkarten. Externe Ziele/Neue-Tab-/Sicherheitsattribute geprüft, aber keine erfolgreiche externe Ziel-Erreichbarkeit behauptet.
+- Autorenlinkfarbe/Gewicht/Unterstreichung/24-px-Größe und Hover im Browser geprüft. Kontrast des bestehenden Graus auf hellem Bordeaux rund **4,12:1**, oberhalb der Anforderung für die verwendete große Normalschrift.
+- Keine JavaScript-/HTTP-Fehler im abschließenden lokalen Browserlauf; alle Vorschauseiten `noindex,nofollow`. Prüfergebnisse: [JSON](evidence/results.json).
+- Vorhandene WordPress-Dateien und die ursprünglichen grünen/Bordeaux-Seiten unverändert; abgesehen von der isolierten Vorschau kein Website-Neuaufbau. Kein Hosting-/KAS-Zugriff.
+- Öffentliche Quellenabrufe wurden versucht, scheitern aber **vor Erreichen der Zielseiten am Cloud-Proxy**. [Abrufstatus](evidence/source-checks.json). Keine bestätigten Plattformdaten daraus erfunden.
 
-- [Alle Hörbücher](https://danceas.github.io/Andreas-spricht-2-0/bordeaux/portfolio-vorschau/)
+[Screenshot Übersicht/Desktop](evidence/overview-1440.png), [Screenshot Detail/Smartphone](evidence/die-letzte-vorstellung-390.png), [Screenshot Dialoge/Smartphone](evidence/dialoge-hoeherer-art-390.png).
+
+## Noch offen
+
+**Nicht abnahmefertig bezüglich Originaldateien und Live-Footer:** Alle drei Originalcover sind in dieser Ausführungsumgebung noch nicht zugänglich, zwei Kurzbeschreibungen sowie volle Laufzeiten und zwei Erscheinungsdaten fehlen, die Originalstimme für Dialoge höherer Art und das echte Footer-Linkziel stehen aus. Die endgültige Chronologie ist daher nicht bestätigt. Vollständige Liste: [OFFEN.md](OFFEN.md).
+
+Die gezielte Dateisuche ergab keine zugänglichen Cover. Kein quadratisches Buchcover aus einem Hochformatbild erzeugt, keine Cover generiert und keine Fotos/MP3s der bestehenden Website überschrieben.
+
+Nicht durchgeführt: neue WordPress-Installation/-Integration, Editor-/Mediathektausch, vierte Produktion über native Vorlage, Wiederholungs-/Bestandsschutz-/Rücknahmetests des noch nicht gebauten Updateplugins und echter iOS-/Safari-Test. Dafür gibt es **keine** Erfolgsbehauptung. Das endgültige ZIP folgt erst nach Designfreigabe und tatsächlicher technischer Abnahme.
+
+## Vorschau-Adressen
+
+- [Übersicht](https://danceas.github.io/Andreas-spricht-2-0/bordeaux/portfolio-vorschau/)
 - [Die letzte Vorstellung](https://danceas.github.io/Andreas-spricht-2-0/bordeaux/portfolio-vorschau/die-letzte-vorstellung/)
 - [Watschlawanen](https://danceas.github.io/Andreas-spricht-2-0/bordeaux/portfolio-vorschau/watschlawanen/)
-- [Separater Startseiten-Entwurf – Hörbuchbereich](https://danceas.github.io/Andreas-spricht-2-0/bordeaux/portfolio-vorschau/startseite/#hoerbuecher)
+- [Dialoge höherer Art](https://danceas.github.io/Andreas-spricht-2-0/bordeaux/portfolio-vorschau/dialoge-hoeherer-art/)
+- [Startseiten-Demo](https://danceas.github.io/Andreas-spricht-2-0/bordeaux/portfolio-vorschau/startseite/#hoerbuecher)
 
-GitHub-Pages-Deployment für Commit `df0e727` erfolgreich: [Workflow-Lauf](https://github.com/DanceAS/Andreas-spricht-2-0/actions/runs/49368844076). Weil die vorhandene Pages-Umgebung nur `main` zulässt, wurden dort ausschließlich die neuen Vorschau-Dateien und eine zusätzliche Kopierzeile veröffentlicht. Kein WordPress-Code, keine bestehenden Vorschauinhalte und kein Live-Hosting geändert. Dieser Deployment-Nachweis ist kein echter Safari- oder WordPress-Integrationstest.
-
-## Tatsächlich geprüft
-
-- Aktuelle Child-Theme-Quellen gegen sämtliche 17 Dateien im letzten Theme-ZIP 0.3.1 verglichen: identisch. Beide früheren ZIPs sind intern unbeschädigt; daraus folgt keine Eignung als Portfolio-Update.
-- Die gleiche Dateiauswahl wie im Pages-Workflow lokal vorbereitet; nur öffentliche HTML/CSS/JS/Assets, keine WP-Dateien, Dokumentation oder Zugangsdaten veröffentlicht.
-- Playwright/Chromium bei **320, 390, 768, 1024 und 1440 px**, auf allen vier neuen Routen, kein horizontaler Überlauf. Desktop zwei Spalten/mobil eine, quadratische Coverflächen, vier Headerlinks.
-- Startseiten-Demo: exakt zwei Buchkarten, ein „Alle Hörbücher ansehen“-Link, rechte Karte „Die letzte Vorstellung“, Autorenlink korrekt beschriftet und auf die angegebene Website gerichtet.
-- 32 relative Linkprüfungen erfolgreich; externe Linkattribute `target`/`rel` geprüft. **Keine externe Ziel-Erreichbarkeitsprüfung behauptet.**
-- Beide Detail-Hörproben tatsächlich Play/Pause/Sprung zu 50 % geprüft. Lokaler Prüfserver unterstützt Byte-Ranges wie für Audio nötig. Ein vorheriger einfacher Entwicklungsserver ohne Range-Unterstützung bestand den Suchtest nicht und wurde für diese Prüfung ersetzt; Produktdateien waren davon nicht betroffen.
-- Keine JavaScript-/HTTP-Fehler im abschließenden Browserlauf. Alle neuen Vorschauseiten haben `noindex,nofollow`.
-- `git diff --check`, JavaScript-Syntax und unveränderte bisherige Website-/WordPress-Quellen geprüft.
-
-[Messwerte](evidence/results.json), [Übersicht Desktop](evidence/overview-1440.png), [Detail Smartphone](evidence/die-letzte-vorstellung-390.png). Reproduzierbarer Browsercheck: `AS_PREVIEW_ORIGIN=http://127.0.0.1:PORT NODE_PATH=PFAD_ZU_PLAYWRIGHT node tests/portfolio-preview.cjs` gegen die öffentlich vorbereitete Dateiauswahl auf einem lokalen Range-fähigen HTTP-Server. Im Test keine externen Dienste laden.
-
-## Offen – noch nicht umgesetzt oder getestet
-
-- Zwei originale WebP-Dateien, vollständige Hörbuchlaufzeiten, Inhaltsbeschreibungen und Watschlawanen-Erscheinungsdatum: [OFFEN.md](OFFEN.md).
-- Gestalterische Freigabe, nach Einbindung verfügbarer Originaldateien.
-- Tatsächlicher aktueller WordPress-Bestand und Mediathek-Erkennung.
-- WordPress-Updatecode, Einfügestellen-Erkennung im echten Blockinhalt, Bestands-/Wiederholungs-/Konflikt-/Rücknahmetests, Editor-/Medienwechsel und drittes Buch über native Block-Vorlagen.
-- Endgültiges Installations-ZIP, Installations- und redaktionelle Pflegeanleitung nach bestandener WordPress-Abnahme.
-- Echte iPad-/iPhone-Safari-Prüfung der Erweiterung.
-
-**Kein fertiges oder als erfolgreich getestetes WordPress-Portfolio-Update wird in dieser Designstufe behauptet.**
+Die überarbeitete statische Vorschau wurde mit Commit `d98b078` über den vorhandenen Pages-Workflow erfolgreich veröffentlicht: [Deployment-Nachweis](https://github.com/DanceAS/Andreas-spricht-2-0/actions/runs/50544019455). Auf `main` änderte sich ausschließlich der isolierte Vorschauordner. Der Prüfstand und das aktualisierte Konzept liegen im bestehenden Feature-Branch/PR #24. Kein Merge des PR und keine Änderungen an WordPress oder der Live-Website.

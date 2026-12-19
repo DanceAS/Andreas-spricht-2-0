@@ -1,6 +1,12 @@
 {
   "wordpressTested": false,
+  "realSafariTested": false,
   "coverFilesAvailable": false,
+  "footerTargetVerified": false,
+  "datesIncomplete": [
+    "watschlawanen",
+    "dialoge-hoeherer-art"
+  ],
   "layouts": [
     {
       "route": "",
@@ -12,6 +18,10 @@
     },
     {
       "route": "",
+      "width": 600
+    },
+    {
+      "route": "",
       "width": 768
     },
     {
@@ -32,6 +42,10 @@
     },
     {
       "route": "die-letzte-vorstellung/",
+      "width": 600
+    },
+    {
+      "route": "die-letzte-vorstellung/",
       "width": 768
     },
     {
@@ -52,6 +66,10 @@
     },
     {
       "route": "watschlawanen/",
+      "width": 600
+    },
+    {
+      "route": "watschlawanen/",
       "width": 768
     },
     {
@@ -63,12 +81,40 @@
       "width": 1440
     },
     {
+      "route": "dialoge-hoeherer-art/",
+      "width": 320
+    },
+    {
+      "route": "dialoge-hoeherer-art/",
+      "width": 390
+    },
+    {
+      "route": "dialoge-hoeherer-art/",
+      "width": 600
+    },
+    {
+      "route": "dialoge-hoeherer-art/",
+      "width": 768
+    },
+    {
+      "route": "dialoge-hoeherer-art/",
+      "width": 1024
+    },
+    {
+      "route": "dialoge-hoeherer-art/",
+      "width": 1440
+    },
+    {
       "route": "startseite/",
       "width": 320
     },
     {
       "route": "startseite/",
       "width": 390
+    },
+    {
+      "route": "startseite/",
+      "width": 600
     },
     {
       "route": "startseite/",
@@ -93,5 +139,14 @@
       "playPauseSeek": true
     }
   ],
-  "links": 32
+  "links": 43,
+  "authorLinkStyle": {
+    "color": "rgb(120, 107, 112)",
+    "weight": "400",
+    "decoration": "underline",
+    "size": "24px"
+  },
+  "authorContrastOnLightBordeaux": 4.1159036513520935,
+  "paletteAndFullBleed": true,
+  "mobileCoverWidthPercent": 70
 }
