@@ -1,0 +1,152 @@
+{
+  "wordpressTested": false,
+  "realSafariTested": false,
+  "coverFilesAvailable": false,
+  "footerTargetVerified": false,
+  "datesIncomplete": [
+    "watschlawanen",
+    "dialoge-hoeherer-art"
+  ],
+  "layouts": [
+    {
+      "route": "",
+      "width": 320
+    },
+    {
+      "route": "",
+      "width": 390
+    },
+    {
+      "route": "",
+      "width": 600
+    },
+    {
+      "route": "",
+      "width": 768
+    },
+    {
+      "route": "",
+      "width": 1024
+    },
+    {
+      "route": "",
+      "width": 1440
+    },
+    {
+      "route": "die-letzte-vorstellung/",
+      "width": 320
+    },
+    {
+      "route": "die-letzte-vorstellung/",
+      "width": 390
+    },
+    {
+      "route": "die-letzte-vorstellung/",
+      "width": 600
+    },
+    {
+      "route": "die-letzte-vorstellung/",
+      "width": 768
+    },
+    {
+      "route": "die-letzte-vorstellung/",
+      "width": 1024
+    },
+    {
+      "route": "die-letzte-vorstellung/",
+      "width": 1440
+    },
+    {
+      "route": "watschlawanen/",
+      "width": 320
+    },
+    {
+      "route": "watschlawanen/",
+      "width": 390
+    },
+    {
+      "route": "watschlawanen/",
+      "width": 600
+    },
+    {
+      "route": "watschlawanen/",
+      "width": 768
+    },
+    {
+      "route": "watschlawanen/",
+      "width": 1024
+    },
+    {
+      "route": "watschlawanen/",
+      "width": 1440
+    },
+    {
+      "route": "dialoge-hoeherer-art/",
+      "width": 320
+    },
+    {
+      "route": "dialoge-hoeherer-art/",
+      "width": 390
+    },
+    {
+      "route": "dialoge-hoeherer-art/",
+      "width": 600
+    },
+    {
+      "route": "dialoge-hoeherer-art/",
+      "width": 768
+    },
+    {
+      "route": "dialoge-hoeherer-art/",
+      "width": 1024
+    },
+    {
+      "route": "dialoge-hoeherer-art/",
+      "width": 1440
+    },
+    {
+      "route": "startseite/",
+      "width": 320
+    },
+    {
+      "route": "startseite/",
+      "width": 390
+    },
+    {
+      "route": "startseite/",
+      "width": 600
+    },
+    {
+      "route": "startseite/",
+      "width": 768
+    },
+    {
+      "route": "startseite/",
+      "width": 1024
+    },
+    {
+      "route": "startseite/",
+      "width": 1440
+    }
+  ],
+  "audio": [
+    {
+      "route": "die-letzte-vorstellung/",
+      "playPauseSeek": true
+    },
+    {
+      "route": "watschlawanen/",
+      "playPauseSeek": true
+    }
+  ],
+  "links": 43,
+  "authorLinkStyle": {
+    "color": "rgb(120, 107, 112)",
+    "weight": "400",
+    "decoration": "underline",
+    "size": "24px"
+  },
+  "authorContrastOnLightBordeaux": 4.1159036513520935,
+  "paletteAndFullBleed": true,
+  "mobileCoverWidthPercent": 70
+}
