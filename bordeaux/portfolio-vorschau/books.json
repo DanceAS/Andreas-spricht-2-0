@@ -7,13 +7,52 @@
     "speaker": "Andreas Scharrer",
     "production": null,
     "genre": "Romantische Kurzgeschichte",
-    "duration": null,
+    "duration": "37 Min.",
     "published": "2026-12-14",
     "cover": "die-letzte-vorstellung-hoerbuch.webp",
-    "description": null,
+    "description": [
+      "Ein enttäuschender Theaterabend. Eine zufällige Begegnung. Eine Nacht, die so nicht geplant war.",
+      "Als Martin das Theater verlässt, begegnet er Clara. Was mit einem ungewöhnlichen Gespräch beginnt, entwickelt eine ganz eigene Dynamik. Aus Worten werden Blicke, aus Neugier wird Nähe. Und plötzlich erscheint manches, was bisher selbstverständlich war, in einem anderen Licht. Doch was geschieht, wenn der Morgen kommt?",
+      "„Die letzte Vorstellung“ ist eine romantische und sinnliche Kurzgeschichte über zwei Menschen, die längst erwachsen sind und sich dennoch überraschen lassen. Über Sehnsucht, menschliche Zwischentöne und den Mut, dem Leben noch einmal etwas Unerwartetes zuzutrauen. Mit feinem Humor, prickelnder Sinnlichkeit und einem Gespür für die kleinen, entscheidenden Momente."
+    ],
     "note": null,
     "audio": "hoerprobe-letzte-vorstellung.mp3",
-    "platforms": [{"name": "Audible", "url": "https://www.audible.de/pd/Die-letzte-Vorstellung-Hoerbuch/B0HV9Y6CM5"}]
+    "platforms": [
+      {
+        "name": "Audible",
+        "url": "https://www.audible.de/pd/Die-letzte-Vorstellung-Hoerbuch/B0HV9Y6CM5"
+      },
+      {
+        "name": "Spotify",
+        "url": "https://open.spotify.com/show/4O8KDxh7DUiZPIIzpEDW0T"
+      }
+    ]
+  },
+  {
+    "slug": "dialoge-hoeherer-art",
+    "title": "Dialoge höherer Art",
+    "author": "Ernst Scharrer",
+    "author_url": null,
+    "speaker": "Ernst Scharrer",
+    "production": {
+      "role": "Audiorestaurierung",
+      "name": "Andreas Scharrer"
+    },
+    "genre": "Humorvolle Kurzgeschichten in fränkischer Mundart",
+    "duration": "50 Min.",
+    "published": "2025-09-29",
+    "cover": "dialoge-hoeherer-art-hoerbuch.webp",
+    "description": [
+      "Ernst Scharrer (1925–2020) wurde in Nürnberg geboren und verbrachte die meiste Zeit seines Lebens in seiner fränkischen Heimat. Als Teilnehmer des Zweiten Weltkriegs war sein eigentliches literarisches Beschäftigungsgebiet die Zeitgeschichte. Doch diese anspruchsvolle Thematik verließ er hin und wieder, um sich in humorvolleren Gefilden mittels Kurzgeschichten zu entspannen. Die vorliegenden „Dialoge höherer Art“ aus Franken sind solch eine literarische Verschnaufpause, im überwiegend fränkischen Dialekt der Umgebung seiner Geburtsstadt."
+    ],
+    "note": "Eine besondere Hörbuchproduktion: Mein Vater Ernst Scharrer trägt seine Geschichten selbst im fränkischen Dialekt vor. Für diese Veröffentlichung habe ich seine Originalaufnahmen restauriert und für das Hörbuch aufbereitet. So bleibt nicht nur sein Werk, sondern auch seine unverwechselbare Stimme erhalten.",
+    "audio": "001_liebesschwuere.mp3",
+    "platforms": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.de/dp/B0FSTD7RSQ/"
+      }
+    ]
   },
   {
     "slug": "watschlawanen",
@@ -23,28 +62,21 @@
     "speaker": "Andreas Scharrer",
     "production": null,
     "genre": "Fantastische Geschichte",
-    "duration": null,
-    "published": null,
+    "duration": "2 Std. 23 Min.",
+    "published": "2024-12-04",
     "cover": "watschlawanen-hoerbuch.webp",
-    "description": null,
+    "description": [
+      "Die Geschichte von den Watschlawanen ist eine bezaubernde Erzählung von Ernst Scharrer, die in den 1970er Jahren als spontane Gute-Nacht-Geschichte für seine Kinder entstand und in den 1980er Jahren schriftlich festgehalten wurde.",
+      "Die Geschichte entführt in die Welt der Watschlawanen, einer Gemeinschaft von drolligen Wesen, die dank ihres weisen Gründers, König Watschlawek dem Ersten, die Sprachen aller Tiere erlernten und in Frieden leben. Die Handlung erzählt von ihren Abenteuern und einer großen Herausforderung, die sie meistern müssen, als ein Unheil über ihre Heimat hereinbricht, mit zwei mutigen Watschlawanenkindern – Watschina und Watschano – im Mittelpunkt.",
+      "Diese fantasievolle Geschichte bietet sowohl jungen als auch älteren Lesern eine herzerwärmende Flucht in eine magische Welt, die von Freundschaft und Zusammenhalt geprägt ist."
+    ],
     "note": null,
     "audio": "hoerprobe-watschlawanen-kapitel-4.mp3",
-    "platforms": [{"name": "Amazon", "url": "https://www.amazon.de/dp/B0DPJNWWDB"}]
-  },
-  {
-    "slug": "dialoge-hoeherer-art",
-    "title": "Dialoge höherer Art",
-    "author": "Ernst Scharrer",
-    "author_url": null,
-    "speaker": "Ernst Scharrer",
-    "production": {"role": "Audiorestaurierung", "name": "Andreas Scharrer"},
-    "genre": null,
-    "duration": null,
-    "published": null,
-    "cover": "dialoge-hoeherer-art-hoerbuch.webp",
-    "description": "Restaurierte Originalaufnahmen von Ernst Scharrer im fränkischen Dialekt.",
-    "note": "Eine besondere Hörbuchproduktion: Mein Vater Ernst Scharrer trägt seine Geschichten selbst im fränkischen Dialekt vor. Für diese Veröffentlichung habe ich seine Originalaufnahmen restauriert und für das Hörbuch aufbereitet. So bleibt nicht nur sein Werk, sondern auch seine unverwechselbare Stimme erhalten.",
-    "audio": null,
-    "platforms": [{"name": "Amazon", "url": "https://www.amazon.de/Dialoge-h%C3%B6herer-Art-H%C3%A4ichera-Franken/dp/B0FSTD7RSQ/"}]
+    "platforms": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.de/dp/B0DPJNWWDB"
+      }
+    ]
   }
 ]
