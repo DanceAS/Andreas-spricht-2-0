@@ -48,7 +48,7 @@ for(const [name,file] of Object.entries(manifest.files)){
    }
    if(!route){
     assert.equal((await p.locator('h1').textContent()).replaceAll('\u00ad',''),'Meine Hörbuchproduktionen');assert(await p.locator('.compound').textContent().then(t=>t.includes('\u00ad')));assert.equal(await p.locator('.portfolio-claim').innerText(),'Geschichten, erzählt von Menschen für Menschen.');
-    assert.equal(await p.locator('.portfolio-card').count(),3);assert.equal(await p.locator('.cover-frame img').count(),3);
+    assert.equal(await p.locator('.portfolio-card').count(),3);assert(Math.abs(parseFloat(await p.locator('.portfolio-card h2').first().evaluate(e=>getComputedStyle(e).fontSize))-(width<=600?30:Math.min(42,Math.max(32,width*.03))))<.02,'Preserve existing card-title size');assert.equal(await p.locator('.cover-frame img').count(),3);
     const cols=await p.locator('.portfolio-grid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length);assert.equal(cols,width<=600?1:2);
     assert.deepEqual(await p.locator('.portfolio-card h2').allTextContents(),['Die letzte Vorstellung','Dialoge höherer Art','Die Geschichte von den Watschlawanen']);
     for(let i=0;i<books.length;i++){assert.equal(await p.locator('.cover-link').nth(i).getAttribute('href'),books[i].slug+'/');}
