@@ -107,7 +107,6 @@
 /* Each adjacent pair shares all eight content tracks; no book-specific offsets. */
 .portfolio-page .portfolio-card > h2,
 .portfolio-page .portfolio-card > p { margin:0; }
-.portfolio-page .portfolio-card > h2 { font-size:32px; }
 .portfolio-page .cover-link { display:block; min-width:0; margin-bottom:14px; }
 .portfolio-page .cover-link .cover-frame { margin:0; }
 .portfolio-page .card-genre, .portfolio-page .card-duration { font-size:15px; line-height:1.6; color:var(--muted); }
