@@ -1,0 +1,15 @@
+/* One shared footer presentation for all pages in the portfolio preview. */
+.portfolio-page .footer { background:var(--paper); }
+.portfolio-page .footer nav { min-width:0; flex-wrap:wrap; row-gap:16px; }
+.portfolio-page .footer .footer-actor-link {
+  display:inline-flex; align-items:center; gap:6px; min-height:32px;
+  color:var(--muted); font-weight:400; white-space:nowrap;
+}
+.portfolio-page .footer .footer-actor-link:hover { color:var(--ink); }
+.portfolio-page .footer-external-arrow {
+  display:inline-block; width:11px; height:11px; flex:0 0 11px;
+  font-size:0; background:currentColor;
+  --shape:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 20 20 4M5 4h15v15' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E");
+  -webkit-mask:var(--shape) center/contain no-repeat;
+  mask:var(--shape) center/contain no-repeat;
+}
