@@ -31,19 +31,13 @@ def cover(book, nested):
     return f'<figure class="cover-frame">{content}</figure>'
 
 
-def facts(book, detail=False):
-    parts = [escape(book['genre']) if book['genre'] else 'Genre wird ergänzt', escape(book['duration']) if book['duration'] else 'Hörbuchdauer wird ergänzt']
-    if detail:
-        if book['published']:
-            y, m, d = book['published'].split('-')
-            parts.append(f'<time datetime="{book["published"]}">{d}.{m}.{y}</time>')
-        else:
-            parts.append('Erscheinungsdatum wird ergänzt')
-    return '<ul class="book-facts">' + ''.join('<li>' + v + '</li>' for v in parts) + '</ul>'
+def facts(book):
+    y, m, d = book['published'].split('-')
+    return f'<ul class="book-facts"><li>{escape(book["genre"])}</li><li>Hörbuchdauer: {escape(book["duration"])}</li><li>Erscheinung: <time datetime="{book["published"]}">{d}.{m}.{y}</time></li></ul>'
 
 
-def credits(book):
-    service = ''
+def credits(book, card=False):
+    service = '<p class="production-credit" aria-hidden="true"></p>' if card else ''
     if book['production']:
         p = book['production']
         service = f'<p class="production-credit">{escape(p["role"])}: {escape(p["name"])}</p>'
@@ -65,18 +59,15 @@ def footer(nested=False):
 def shell(title, main, nested=False, extra_css=(), skip_target='portfolio-inhalt'):
     prefix = '../' if nested else ''
     h = HEADER.replace('href="#', f'href="{prefix}startseite/#')
+    player = f'<link rel="stylesheet" href="{style_href('player.css', prefix)}"><script src="{style_href('player.js', prefix)}" defer></script>'
     styles = ''.join(f'<link rel="stylesheet" href="{escape(css)}">' for css in extra_css)
     return f'''<!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#591f30"><title>{escape(title)} · Andreas spricht</title><link rel="stylesheet" href="{prefix}../styles.css"><link rel="stylesheet" href="{style_href('portfolio.css', prefix)}">{styles}<link rel="stylesheet" href="{style_href('footer.css', prefix)}"></head>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#591f30"><title>{escape(title)} · Andreas spricht</title><link rel="stylesheet" href="{prefix}../styles.css"><link rel="stylesheet" href="{style_href('portfolio.css', prefix)}">{styles}{player}<link rel="stylesheet" href="{style_href('footer.css', prefix)}"></head>
 <body class="portfolio-page"><a class="skip" href="#{skip_target}">Zum Inhalt</a>
 {h}
 {main}
 {footer(nested)}
 </body></html>'''
-
-
-def preview_note():
-    return '<p class="preview-note">Designvorschau · Einzelne Hörbuchangaben und eine Hörprobe werden noch ergänzt.</p>'
 
 
 def build_legal():
@@ -97,42 +88,60 @@ def update_home():
     home = path.read_text()
     home, count = re.subn(r'<footer\b.*?</footer>', lambda _: footer(True), home, flags=re.S)
     assert count == 1, 'Expected one footer in the existing home preview'
-    for name in ['home-preview.css', 'footer.css']:
+    for name in ['home-preview.css', 'footer.css', 'player.css']:
         href = style_href(name, '../')
         pattern = r'href="\.\./' + re.escape(name) + r'(?:\?[^"]*)?"'
         home, found = re.subn(pattern, lambda _: f'href="{href}"', home)
         if not found:
-            assert name == 'footer.css', 'Missing home preview stylesheet'
+            assert name in ['footer.css', 'player.css'], 'Missing home preview stylesheet'
             home = home.replace('</head>', f'<link rel="stylesheet" href="{href}"></head>')
     image = '<img src="../assets/die-letzte-vorstellung-hoerbuch.webp" alt="Original-Hörbuchcover: Die letzte Vorstellung von Simon Harth" width="800" height="800" loading="lazy" decoding="async">'
     home, count = re.subn(r'(<div class="home-released-cover">).*?(</div>)(?=<div><h4>)', lambda m: m.group(1) + image + '</div>', home, count=1, flags=re.S)
     assert count == 1, 'Expected exactly one current release cover'
+    home = re.sub(r'<script src="(?:\.\./){3}app\.js" defer></script>', '', home)
+    home = re.sub(r'<script src="\.\./start-preview\.js(?:\?[^"]*)?" defer></script>',
+                  lambda _: f'<script src="{style_href("start-preview.js", "../")}" defer></script>', home)
+    home = re.sub(r'<script src="\.\./player\.js(?:\?[^"]*)?" defer></script>', '', home)
+    home = home.replace('</head>', f'<script src="{style_href("player.js", "../")}" defer></script></head>')
+    home = re.sub(r'<dialog id="legal-dialog".*?</dialog>', '', home, flags=re.S)
+    samples = re.findall(r"title: '([^']+)'.*?src: '([^']+)'", (ROOT / 'bordeaux/sample-content.js').read_text(), re.S)
+    assert len(samples) == 3, 'Expected exactly three existing home samples'
+    fallback = '<noscript>' + ''.join(
+        f'<p>{escape(title)}</p><audio controls preload="none" aria-label="{escape(title)}" src="../../{escape(src)}"></audio>'
+        for title, src in samples) + '</noscript>'
+    home = re.sub(r'<noscript>.*?</noscript>', lambda _: fallback, home, flags=re.S)
     path.write_text(home)
+
+
+def audio_source(book):
+    name = book['audio']
+    if (BASE / 'assets' / name).is_file():
+        return '../assets/' + name
+    if (ROOT / 'bordeaux/assets' / name).is_file():
+        return '../../assets/' + name
+    raise FileNotFoundError(f'Required sample is missing: {name}')
 
 
 def build():
     cards = []
     for b in BOOKS:
-        cards.append(f'''<article class="portfolio-card">{cover(b, False)}<h2>{escape(b['title'])}</h2>{credits(b)}{facts(b)}<a class="text-link" href="{b['slug']}/">Hörbuch entdecken <span aria-hidden="true">→</span></a></article>''')
+        cards.append(f'''<article class="portfolio-card"><a class="cover-link" href="{b['slug']}/" aria-label="Hörbuch entdecken: {escape(b['title'])}">{cover(b, False)}</a><h2>{escape(b['title'])}</h2>{credits(b, True)}<p class="card-genre">{escape(b['genre'])}</p><p class="card-duration">Hörbuchdauer: {escape(b['duration'])}</p><a class="text-link" href="{b['slug']}/">Hörbuch entdecken <span aria-hidden="true">→</span></a></article>''')
     main = f'''<main id="portfolio-inhalt">
-<section class="portfolio-intro"><div class="wrap"><a class="back-link" href="startseite/">← Zur Startseite</a><p class="eyebrow section-label">GESCHICHTEN MIT STIMME</p><h1>Meine Hörbuch<wbr>produktionen</h1><p class="portfolio-claim">Geschichten, erzählt von Menschen für Menschen.</p>{preview_note()}</div></section>
-<section class="portfolio-editorial portfolio-gallery" aria-label="Hörbuchgalerie"><div class="wrap"><div class="portfolio-grid">{''.join(cards)}</div><p class="order-note">Die endgültige Reihenfolge wird nach Ergänzung der fehlenden Erscheinungsdaten geprüft.</p></div></section>
+<section class="portfolio-intro"><div class="wrap"><a class="back-link" href="startseite/">← Zur Startseite</a><p class="eyebrow section-label">GESCHICHTEN MIT STIMME</p><h1>Meine <span class="compound">Hörbuch&shy;produktionen</span></h1><p class="portfolio-claim">Geschichten, erzählt von Menschen für Menschen.</p></div></section>
+<section class="portfolio-editorial portfolio-gallery" aria-label="Hörbuchgalerie"><div class="wrap"><div class="portfolio-grid">{''.join(cards)}</div></div></section>
 <section class="portfolio-function"><div class="wrap"><p class="eyebrow section-label">LASS UNS INS GESPRÄCH KOMMEN</p><h2>Deine Geschichte. Meine Stimme.</h2><p>Du suchst einen Sprecher für dein Hörbuch?</p><a class="text-link" href="startseite/#kontakt">Kontakt aufnehmen <span aria-hidden="true">→</span></a></div></section>
 </main>'''
     (BASE / 'index.html').write_text(shell('Meine Hörbuchproduktionen', main))
     for b in BOOKS:
         path = BASE / b['slug']
         path.mkdir(exist_ok=True)
-        description = escape(b['description']) if b['description'] else 'Die Inhaltsbeschreibung wird ergänzt.'
-        note = f'<p class="personal-note">{escape(b["note"])}</p>' if b['note'] else ''
-        if b['audio']:
-            sample = f'<audio controls preload="none" aria-label="Hörprobe: {escape(b["title"])}" src="../../assets/{b["audio"]}">Dein Browser unterstützt den Audioplayer nicht.</audio>'
-        else:
-            sample = '<p class="missing-audio">Die Hörprobe mit der Originalstimme von Ernst Scharrer wird ergänzt.</p>'
+        description = ''.join(f'<p class="description">{escape(paragraph)}</p>' for paragraph in b['description'])
+        note = f'<h3 class="personal-heading">Persönliche Anmerkung</h3><p class="personal-note">{escape(b["note"])}</p>' if b['note'] else ''
+        sample = f'<div class="portfolio-audio"><div class="player"><figure class="wp-block-audio"><audio controls preload="none" aria-label="{escape(b["title"])}" src="{audio_source(b)}">Dein Browser unterstützt den Audioplayer nicht.</audio></figure></div></div>'
         links = ''.join(f'<a class="text-link" href="{escape(p["url"])}" target="_blank" rel="noopener noreferrer">{escape(p["name"])}<span class="external-arrow" aria-hidden="true">↗</span></a>' for p in b['platforms'])
         main = f'''<main id="portfolio-inhalt">
-<section class="portfolio-intro"><div class="wrap"><a class="back-link" href="../">← Alle Hörbücher</a><article class="detail-layout">{cover(b, True)}<div class="detail-copy"><h1>{escape(b['title'])}</h1>{credits(b)}{facts(b, True)}</div></article>{preview_note()}</div></section>
-<section class="portfolio-editorial"><div class="wrap reading-width"><h2>Über das Hörbuch</h2><p class="description">{description}</p>{note}<h2 class="sample-heading">Reinhören</h2>{sample}</div></section>
+<section class="portfolio-intro"><div class="wrap"><a class="back-link" href="../">← Alle Hörbücher</a><article class="detail-layout">{cover(b, True)}<div class="detail-copy"><h1>{escape(b['title'])}</h1>{credits(b)}{facts(b)}</div></article></div></section>
+<section class="portfolio-editorial"><div class="wrap reading-width"><h2>Über das Hörbuch</h2>{description}{note}<h2 class="sample-heading">Reinhören</h2>{sample}</div></section>
 <section class="portfolio-function"><div class="wrap"><p class="eyebrow section-label">DIE GANZE GESCHICHTE</p><h2>Hörbuch erhältlich bei</h2><div class="sources">{links}</div></div></section>
 </main>'''
         (path / 'index.html').write_text(shell(b['title'], main, True))
