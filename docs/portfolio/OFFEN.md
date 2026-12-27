@@ -1,5 +1,14 @@
 # Offene Inhalte und Voraussetzungen der überarbeiteten Vorschau
 
+## Vereinbarter gestalterischer Feinschliff
+
+Der Betreiber hat nach Ansicht der iPad-Screenshots diesen beiden Punkten zugestimmt:
+
+1. Die Links **„Hörbuch entdecken →“** innerhalb derselben Buchreihe auf eine gemeinsame Höhe ausrichten, auch bei unterschiedlich langen Titeln und Angaben.
+2. Den Abstand **unter „Dialoge höherer Art“ bis zum dunklen Kontaktbereich** etwas reduzieren; die ruhige, großzügige Gestaltung beibehalten.
+
+Status: **festgehalten, noch nicht umgesetzt**. Beim Feinschliff nach Einbindung der Originalcover berücksichtigen und auf Desktop, Tablet und Smartphone prüfen. Die grundsätzliche Gestaltung bleibt bestehen. Diese Zustimmung ist keine vollständige Designabnahme und keine Freigabe zur Live-Installation.
+
 ## Benötigte Originaldateien
 
 - `die-letzte-vorstellung-hoerbuch.webp` und `watschlawanen-hoerbuch.webp`: die genannten 800×800-Dateien sind weder im Repository/Workspace noch über die gezielte Drive-Dateisuche zugänglich. Die früheren Chatbilder sind keine hier abrufbaren Originaldateien. Bitte die WebPs als ZIP oder mit eindeutigem freigegebenem Dateilink bereitstellen.
