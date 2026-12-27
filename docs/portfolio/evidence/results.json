@@ -1,8 +1,9 @@
 {
   "wordpressTested": false,
   "realSafariTested": false,
-  "coverFilesAvailable": false,
-  "footerTargetVerified": false,
+  "coverFilesAvailable": true,
+  "originalCoverHashesMatch": true,
+  "externalTargetsReachabilityTested": false,
   "datesIncomplete": [
     "watschlawanen",
     "dialoge-hoeherer-art"
@@ -127,6 +128,54 @@
     {
       "route": "startseite/",
       "width": 1440
+    },
+    {
+      "route": "impressum/",
+      "width": 320
+    },
+    {
+      "route": "impressum/",
+      "width": 390
+    },
+    {
+      "route": "impressum/",
+      "width": 600
+    },
+    {
+      "route": "impressum/",
+      "width": 768
+    },
+    {
+      "route": "impressum/",
+      "width": 1024
+    },
+    {
+      "route": "impressum/",
+      "width": 1440
+    },
+    {
+      "route": "datenschutz/",
+      "width": 320
+    },
+    {
+      "route": "datenschutz/",
+      "width": 390
+    },
+    {
+      "route": "datenschutz/",
+      "width": 600
+    },
+    {
+      "route": "datenschutz/",
+      "width": 768
+    },
+    {
+      "route": "datenschutz/",
+      "width": 1024
+    },
+    {
+      "route": "datenschutz/",
+      "width": 1440
     }
   ],
   "audio": [
@@ -139,14 +188,20 @@
       "playPauseSeek": true
     }
   ],
-  "links": 43,
+  "links": 60,
   "authorLinkStyle": {
     "color": "rgb(120, 107, 112)",
     "weight": "400",
     "decoration": "underline",
     "size": "24px"
   },
-  "authorContrastOnLightBordeaux": 4.1159036513520935,
   "paletteAndFullBleed": true,
-  "mobileCoverWidthPercent": 70
+  "mobileCoverWidthPercent": 70,
+  "footerIdenticalAcrossRoutes": true,
+  "footerLinkStyleAndHover": true,
+  "discoveryLinksAligned": true,
+  "galleryBottomPadding": {
+    "desktop": 48,
+    "mobile": 36
+  }
 }

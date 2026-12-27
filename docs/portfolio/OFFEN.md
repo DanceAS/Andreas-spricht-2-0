@@ -1,51 +1,37 @@
-# Offene Inhalte und Voraussetzungen der überarbeiteten Vorschau
+# Offene Inhalte und Voraussetzungen der Portfolio-Vorschau
 
-## Vereinbarter gestalterischer Feinschliff
+## Erledigt: Originalcover und Footer
 
-Der Betreiber hat nach Ansicht der iPad-Screenshots diesen beiden Punkten zugestimmt:
+Die drei am 27.12.2026 bereitgestellten Original-WebPs aus `Andreas_spricht_Hoerbuchcover_3.zip` sind übernommen: jeweils **800×800 Pixel**, vollständige Darstellung mit `object-fit:contain`, keine Filter, kein Beschnitt, keine Verzerrung und keine erneute Komprimierung. SHA256-Werte belegen die unveränderten Dateibytes: [Originaldatei-Nachweis](evidence/cover-originals.json).
 
-1. Die Links **„Hörbuch entdecken →“** innerhalb derselben Buchreihe auf eine gemeinsame Höhe ausrichten, auch bei unterschiedlich langen Titeln und Angaben.
-2. Den Abstand **unter „Dialoge höherer Art“ bis zum dunklen Kontaktbereich** etwas reduzieren; die ruhige, großzügige Gestaltung beibehalten.
+Alle Coverplätze der Übersicht und der drei Detailseiten sowie der Veröffentlichung in der Startseiten-Demo enthalten jetzt die Originaldateien. Es gibt keine sichtbaren Coverplatzhalter mehr.
 
-Status: **festgehalten, noch nicht umgesetzt**. Beim Feinschliff nach Einbindung der Originalcover berücksichtigen und auf Desktop, Tablet und Smartphone prüfen. Die grundsätzliche Gestaltung bleibt bestehen. Diese Zustimmung ist keine vollständige Designabnahme und keine Freigabe zur Live-Installation.
+Der gemeinsame cremefarbene Vorschau-Footer enthält auf allen sieben Seiten den Link **„Andreas spielt auch. ↗“ → https://andreas-scharrer.info/**: Grau/Silber, Schriftgewicht 400, Bordeaux-Hover, neuer Tab. Impressum und Datenschutz innerhalb der Portfolio-Vorschau übernehmen die bestehenden Rechtstexte unverändert und verwenden denselben Footer. Keine zusätzlichen WordPress-Rechtsseiten werden dadurch angelegt; dies sind ausschließlich lokale Seiten der statischen Vorschau.
 
-## Benötigte Originaldateien
+## Erledigt: vereinbarter gestalterischer Feinschliff
 
-- `die-letzte-vorstellung-hoerbuch.webp` und `watschlawanen-hoerbuch.webp`: die genannten 800×800-Dateien sind weder im Repository/Workspace noch über die gezielte Drive-Dateisuche zugänglich. Die früheren Chatbilder sind keine hier abrufbaren Originaldateien. Bitte die WebPs als ZIP oder mit eindeutigem freigegebenem Dateilink bereitstellen.
-- Original-Hörbuchcover für **Dialoge höherer Art**. Es wird kein Buchcover umgestaltet, kein Ersatzbild erzeugt und kein fremdes Cover beschnitten.
-- Hörprobe für **Dialoge höherer Art** mit der tatsächlichen Stimme von **Ernst Scharrer**. Die beiden vorhandenen, von Andreas gesprochenen MP3s werden dafür ausdrücklich nicht benutzt.
+1. Die Links **„Hörbuch entdecken →“** sind innerhalb einer Buchreihe auf gemeinsamer Höhe ausgerichtet, auch bei unterschiedlich langen Titeln und Angaben.
+2. Der Abstand unter **„Dialoge höherer Art“ zum dunklen Kontaktbereich** ist reduziert: unteres Galerie-Padding 72→48 px auf Desktop/Tablet und 48→36 px mobil. Andere Abschnittsabstände bleiben erhalten.
 
-Bis diese Dateien vorliegen, zeigt der Arbeitsstand ausdrücklich leere Coverplätze bzw. einen Hinweis auf die ausstehende Original-Hörprobe. Die Anforderung „Originalcover bei allen Hörbüchern“ ist damit **noch nicht erfüllt**.
+Die grundsätzliche Gestaltung bleibt bestehen. Dies ist keine Freigabe zur Live-Installation.
 
-## Buchdaten
+## Benötigte Aufnahme
+
+Die Hörprobe von **Dialoge höherer Art** mit der tatsächlichen Stimme von **Ernst Scharrer** steht noch aus. Die vorhandenen, von Andreas gesprochenen MP3s werden dafür nicht verwendet. Die beiden anderen Detail-Hörproben bleiben unverändert und abspielbar.
+
+## Fehlende Buchdaten
 
 | Angabe | Die letzte Vorstellung | Die Geschichte von den Watschlawanen | Dialoge höherer Art |
 | --- | --- | --- | --- |
-| Autor | Simon Harth | Ernst Scharrer | Ernst Scharrer |
-| Sprecher | Andreas Scharrer | Andreas Scharrer | **Ernst Scharrer** |
-| Produktionsleistung | Keine zusätzliche angegeben | Keine zusätzliche angegeben | Audiorestaurierung: Andreas Scharrer |
-| Genre | Romantische Kurzgeschichte, bestehende Hörprobe | Fantastische Geschichte, bestehende Hörprobe | Noch nicht gesondert angegeben |
+| Genre | Romantische Kurzgeschichte | Fantastische Geschichte | Noch nicht gesondert angegeben |
 | Vollständige Hörbuchdauer | Fehlt | Fehlt | Fehlt |
 | Freigegebene Inhaltsbeschreibung | Fehlt | Fehlt | Nur die im Auftrag beschriebene Restaurierung/Originalaufnahmen und der persönliche Hinweis; keine zusätzliche Inhaltszusammenfassung erfunden |
 | Erscheinungsdatum | 14.12.2026 laut Auftrag | Fehlt | Fehlt |
-| Autorenwebsite | https://simon-harth.de/ | Keine angegeben | Keine angegeben |
-| Plattform | Audible, URL laut Auftrag | Bestehende Amazon-Hörbuch-URL B0DPJNWWDB | Amazon-URL B0FSTD7RSQ laut Auftrag |
-| Hörprobe | Vorhandene MP3 aus dem Repository | Vorhandene MP3 aus dem Repository | Originalstimme noch ausstehend |
 
-Die endgültige chronologische Reihenfolge ist offen, bis die beiden fehlenden **tatsächlichen** Erscheinungsdaten feststehen. Der Entwurf sortiert bekannte Daten absteigend und lässt unbestätigte Daten leer; die verbleibende Reihenfolge ist vorläufig. ASINs, Dateidaten, Produktionszeitpunkte und Reihenfolgen im Auftrag werden nicht in erfundene Erscheinungsdaten umgedeutet.
+Die endgültige chronologische Reihenfolge bleibt offen, bis die beiden fehlenden tatsächlichen Erscheinungsdaten feststehen. ASINs, Dateidaten und Produktionszeitpunkte werden nicht in Erscheinungsdaten umgedeutet. Autor, Sprecher und Produktionsleistung bleiben wie beauftragt: Bei Dialoge höherer Art spricht Ernst Scharrer; Andreas Scharrer ist für die Audiorestaurierung genannt.
 
-## Vollständiger Original-Footer
+## Quellen und nächste Freigabe
 
-Der Repository-Footer enthält bisher keinen Link „Andreas spielt auch.“. Der Auftrag nennt den Linktext, aber kein Ziel. Die Live-Fassung ist aus dieser Umgebung nicht abrufbar. Im neuen Entwurf steht der Text deshalb als **nicht verlinkter** Eintrag; eine funktionierende Originalverlinkung wird nicht vorgetäuscht.
+Die Bezugs- und Autorenlinks werden aus den bestätigten Nutzerangaben übernommen. Frühere öffentliche Quellenabrufe wurden durch den Cloud-Proxy gesperrt: [damaliger Abrufstatus](evidence/source-checks.json). In diesem Durchgang sind Linkziele und Browserattribute geprüft, keine erfolgreiche externe Ziel-Erreichbarkeit behauptet.
 
-Benötigt werden das echte Linkziel und für den exakten Abgleich bei weiteren manuellen Änderungen der aktuelle Footer-/Header-Stand (z. B. ein Export oder die zugängliche Originalseite). Die bisherigen Repository-Links wurden übernommen. Die Startseiten-Demo bleibt einschließlich ihres bisherigen Header-/Footer-Markups unverändert.
-
-## Quellenprüfung
-
-Die bereitgestellten URLs wurden wörtlich übernommen und ihre Linkattribute geprüft. Öffentliche HTTP-Abrufe von Website, Autorenwebsite, Audible und Amazon scheitern an der Cloud-Netzwerkregel mit einem **Proxy-403 vor Erreichen der Zielseite**. Das ist keine Aussage darüber, ob die Plattformseiten selbst existieren oder erreichbar sind. Details: [Quellenstatus](evidence/source-checks.json).
-
-Die Vorschauseiten verwenden ausschließlich Angaben aus dem Auftrag und bereits vorhandene Website-Inhalte. Zusätzliche Buchangaben und Link-Erreichbarkeit benötigen noch eine verlässliche Bestätigung bzw. freigegebenen öffentlichen Lesezugriff.
-
-## Weitere Freigabe und Technik
-
-Erst die Originaldateien/fehlenden Angaben ergänzen und den Footer abschließen. Danach die gestalterische Freigabe abwarten. **Keine WordPress-Integrationstests und kein finales Installationspaket in dieser Phase.** Nach Freigabe folgen die im Konzept beschriebenen echten Installations-, Bestandsschutz-, Editor-, Wiederholungs- und Rücknahmetests sowie der Test, eine vierte Produktion ohne Programmierung anzulegen.
+Nach Ergänzung der fehlenden Angaben die Gestaltung freigeben. **WordPress-Integrationstests und endgültiges Installationspaket folgen erst danach.** Geplant bleiben echte Installations-, Bestandsschutz-, Editor-, Wiederholungs- und Rücknahmetests sowie der Test, eine vierte Produktion ohne Programmierung anzulegen. Echte iOS-/Safari-Prüfung ist nicht durch lokale Chromium-Prüfungen ersetzt.

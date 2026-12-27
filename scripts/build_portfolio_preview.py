@@ -1,6 +1,7 @@
 """Build the isolated static review pages; never modifies WordPress content."""
 from pathlib import Path
 from html import escape
+from hashlib import sha256
 import json
 import re
 
@@ -23,11 +24,10 @@ def author(book):
 
 def cover(book, nested):
     image = BASE / 'assets' / book['cover']
-    if image.is_file():
-        src = ('../' if nested else '') + 'assets/' + book['cover']
-        content = f'<img src="{src}" alt="Original-Hörbuchcover: {escape(book["title"])} von {escape(book["author"])}" width="800" height="800" loading="lazy" decoding="async">'
-    else:
-        content = f'<div class="cover-pending" role="img" aria-label="Original-Hörbuchcover noch nicht als Datei verfügbar: {escape(book["title"])}"><span>Original-Hörbuchcover</span><small>Datei noch ausstehend</small></div>'
+    if not image.is_file():
+        raise FileNotFoundError(f'Required original cover is missing: {image.name}')
+    src = ('../' if nested else '') + 'assets/' + book['cover']
+    content = f'<img src="{src}" alt="Original-Hörbuchcover: {escape(book["title"])} von {escape(book["author"])}" width="800" height="800" loading="lazy" decoding="async">'
     return f'<figure class="cover-frame">{content}</figure>'
 
 
@@ -50,23 +50,64 @@ def credits(book):
     return f'<p class="author">{author(book)}</p><p class="speaker">Sprecher: {escape(book["speaker"])}</p>{service}'
 
 
-def shell(title, main, nested=False):
+def style_href(name, prefix=''):
+    digest = sha256((BASE / name).read_bytes()).hexdigest()[:12]
+    return f'{prefix}{name}?v={digest}'
+
+
+def footer(nested=False):
+    prefix = '../' if nested else ''
+    f = FOOTER.replace('href="#', f'href="{prefix}startseite/#').replace('href="impressum/"', f'href="{prefix}impressum/"').replace('href="datenschutz/"', f'href="{prefix}datenschutz/"')
+    actor = '<a class="footer-actor-link" href="https://andreas-scharrer.info/" target="_blank" rel="noopener noreferrer">Andreas spielt auch. <span class="footer-external-arrow" aria-hidden="true">↗</span></a>'
+    return f.replace('</nav></footer>', actor + '</nav></footer>')
+
+
+def shell(title, main, nested=False, extra_css=(), skip_target='portfolio-inhalt'):
     prefix = '../' if nested else ''
     h = HEADER.replace('href="#', f'href="{prefix}startseite/#')
-    f = FOOTER.replace('href="#', f'href="{prefix}startseite/#').replace('href="impressum/"', f'href="{prefix}../impressum/"').replace('href="datenschutz/"', f'href="{prefix}../datenschutz/"')
-    # Do not invent the destination of a link added manually on the live site.
-    f = f.replace('</nav></footer>', '<span class="footer-link-pending" title="Das Original-Linkziel steht noch aus">Andreas spielt auch.</span></nav></footer>')
+    styles = ''.join(f'<link rel="stylesheet" href="{escape(css)}">' for css in extra_css)
     return f'''<!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#591f30"><title>{escape(title)} · Andreas spricht</title><link rel="stylesheet" href="{prefix}../styles.css"><link rel="stylesheet" href="{prefix}portfolio.css"></head>
-<body class="portfolio-page"><a class="skip" href="#portfolio-inhalt">Zum Inhalt</a>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#591f30"><title>{escape(title)} · Andreas spricht</title><link rel="stylesheet" href="{prefix}../styles.css"><link rel="stylesheet" href="{style_href('portfolio.css', prefix)}">{styles}<link rel="stylesheet" href="{style_href('footer.css', prefix)}"></head>
+<body class="portfolio-page"><a class="skip" href="#{skip_target}">Zum Inhalt</a>
 {h}
 {main}
-{f}
+{footer(nested)}
 </body></html>'''
 
 
 def preview_note():
-    return '<p class="preview-note">Designvorschau · Originalcover, einzelne Angaben und das Footer-Linkziel stehen noch aus.</p>'
+    return '<p class="preview-note">Designvorschau · Einzelne Hörbuchangaben und eine Hörprobe werden noch ergänzt.</p>'
+
+
+def build_legal():
+    for slug, title in [('impressum', 'Impressum'), ('datenschutz', 'Datenschutzerklärung')]:
+        source = (ROOT / 'bordeaux' / slug / 'index.html').read_text()
+        main = re.search(r'<main\b.*?</main>', source, re.S).group()
+        target = re.search(r'<main[^>]*id="([^"]+)"', main).group(1)
+        styles = ['../../impressum.css']
+        if slug == 'datenschutz':
+            styles.append('../../datenschutz.css')
+        dest = BASE / slug
+        dest.mkdir(exist_ok=True)
+        (dest / 'index.html').write_text(shell(title, main, True, styles, target))
+
+
+def update_home():
+    path = BASE / 'startseite/index.html'
+    home = path.read_text()
+    home, count = re.subn(r'<footer\b.*?</footer>', lambda _: footer(True), home, flags=re.S)
+    assert count == 1, 'Expected one footer in the existing home preview'
+    for name in ['home-preview.css', 'footer.css']:
+        href = style_href(name, '../')
+        pattern = r'href="\.\./' + re.escape(name) + r'(?:\?[^"]*)?"'
+        home, found = re.subn(pattern, lambda _: f'href="{href}"', home)
+        if not found:
+            assert name == 'footer.css', 'Missing home preview stylesheet'
+            home = home.replace('</head>', f'<link rel="stylesheet" href="{href}"></head>')
+    image = '<img src="../assets/die-letzte-vorstellung-hoerbuch.webp" alt="Original-Hörbuchcover: Die letzte Vorstellung von Simon Harth" width="800" height="800" loading="lazy" decoding="async">'
+    home, count = re.subn(r'(<div class="home-released-cover">).*?(</div>)(?=<div><h4>)', lambda m: m.group(1) + image + '</div>', home, count=1, flags=re.S)
+    assert count == 1, 'Expected exactly one current release cover'
+    path.write_text(home)
 
 
 def build():
@@ -75,7 +116,7 @@ def build():
         cards.append(f'''<article class="portfolio-card">{cover(b, False)}<h2>{escape(b['title'])}</h2>{credits(b)}{facts(b)}<a class="text-link" href="{b['slug']}/">Hörbuch entdecken <span aria-hidden="true">→</span></a></article>''')
     main = f'''<main id="portfolio-inhalt">
 <section class="portfolio-intro"><div class="wrap"><a class="back-link" href="startseite/">← Zur Startseite</a><p class="eyebrow section-label">GESCHICHTEN MIT STIMME</p><h1>Meine Hörbuch<wbr>produktionen</h1><p class="portfolio-claim">Geschichten, erzählt von Menschen für Menschen.</p>{preview_note()}</div></section>
-<section class="portfolio-editorial" aria-label="Hörbuchgalerie"><div class="wrap"><div class="portfolio-grid">{''.join(cards)}</div><p class="order-note">Die endgültige Reihenfolge wird nach Ergänzung der fehlenden Erscheinungsdaten geprüft.</p></div></section>
+<section class="portfolio-editorial portfolio-gallery" aria-label="Hörbuchgalerie"><div class="wrap"><div class="portfolio-grid">{''.join(cards)}</div><p class="order-note">Die endgültige Reihenfolge wird nach Ergänzung der fehlenden Erscheinungsdaten geprüft.</p></div></section>
 <section class="portfolio-function"><div class="wrap"><p class="eyebrow section-label">LASS UNS INS GESPRÄCH KOMMEN</p><h2>Deine Geschichte. Meine Stimme.</h2><p>Du suchst einen Sprecher für dein Hörbuch?</p><a class="text-link" href="startseite/#kontakt">Kontakt aufnehmen <span aria-hidden="true">→</span></a></div></section>
 </main>'''
     (BASE / 'index.html').write_text(shell('Meine Hörbuchproduktionen', main))
@@ -95,6 +136,8 @@ def build():
 <section class="portfolio-function"><div class="wrap"><p class="eyebrow section-label">DIE GANZE GESCHICHTE</p><h2>Hörbuch erhältlich bei</h2><div class="sources">{links}</div></div></section>
 </main>'''
         (path / 'index.html').write_text(shell(b['title'], main, True))
+    build_legal()
+    update_home()
 
 
 if __name__ == '__main__':
