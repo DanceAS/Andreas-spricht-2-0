@@ -1,47 +1,64 @@
-# Portfolio-Vorschau – Originalcover und gemeinsamer Footer
+# Hörbuchportfolio – Abschluss der Designvorschau
 
 ## Vereinbart
 
-Die drei hochgeladenen, weboptimierten Original-Hörbuchcover unverändert in Übersicht und Detailseiten einbinden, sämtliche Coverplatzhalter ersetzen und den Footer-Link **„Andreas spielt auch. ↗“** auf **https://andreas-scharrer.info/** ergänzen. Gemeinsamer cremefarbener Footer auf allen Seiten der Portfolio-Designvorschau; keine Live-Änderung. WordPress-Integrationstests erst nach Designfreigabe.
+Auf Basis von PR #24 die grundsätzlich freigegebene Bordeaux-Designvorschau inhaltlich abschließen: drei Originalcover anklickbar, tatsächliche Chronologie, gemeinsame Kartenzeilen auch auf dem iPad, vollständige gelieferte Beschreibungen und Daten, drei funktionierende Hörproben mit der bestehenden Bordeaux-Playergestaltung, unveränderter gemeinsamer Footer und korrekte Verlinkungen. Entwicklungshinweise/Platzhalter entfernen. Keine Änderungen der Live-Website, keine WordPress-Integrationstests und kein fertiges Update-ZIP vor ausdrücklicher Abschlussfreigabe der aktualisierten Vorschau.
 
-Die vorher festgehaltenen Feinschliffpunkte werden nach Einbindung der Cover berücksichtigt: gleich hohe Entdecken-Links je Buchreihe und etwas weniger Abstand zum dunklen Abschluss der Übersicht.
+WordPress mit Twenty Twenty-Five, native editorbearbeitbare Blöcke und bestehende Architektur bleiben verbindlich. Diese statische Vorschau ist kein Nachweis der späteren WordPress-Funktion.
 
 ## Umgesetzt
 
-- Alle drei gelieferten WebP-Originale unter `bordeaux/portfolio-vorschau/assets/`: 800×800 Pixel, aussagekräftige Alttexte, vollständige Darstellung mit `object-fit:contain`, keine Filter/Verzerrung/Neukomprimierung. SHA256-Werte unverändert gegenüber dem ZIP: [Originaldatei-Nachweis](evidence/cover-originals.json).
-- Originalcover in allen drei Galerieeinträgen und den jeweiligen Detailseiten; zusätzlich das Originalcover der letzten Veröffentlichung in der Startseiten-Demo. Keine sichtbaren Coverplatzhalter mehr.
-- Ein zentral erzeugter Footer samt gemeinsamer `footer.css`: Grau/Silber, Schriftgewicht 400, Bordeaux-Hover, kleiner externer Pfeil und neuer Tab mit `noopener noreferrer`. Im Portfolio-Entwurf gibt es keine unvollständige Footer-Verlinkung mehr.
-- Übersicht, drei Detailseiten, Startseiten-Demo und zwei lokale Vorschau-Rechtseiten verwenden denselben Footer. Die Impressums-/Datenschutztexte sind unveränderte Kopien des vorhandenen statischen Inhalts; die ursprünglichen Bordeaux-Rechtseiten bleiben unangetastet. In der späteren WordPress-Umsetzung werden weiterhin die bereits vorhandenen Rechtsseiten und zentralen Template-Teile verwendet, keine Duplikate angelegt.
-- Startseiten-Demo weiterhin mit genau zwei Buchpräsentationen, einem Portfolio-Textlink und unveränderten Hero-/Buchangaben. Geändert werden dort nur das Veröffentlichungscover und der gemeinsame Footer bzw. die dafür notwendigen Darstellungsregeln.
-- „Hörbuch entdecken →“ innerhalb einer Buchreihe ausgerichtet. Galerie-Padding unten gezielt von 72 auf 48 px (Desktop/Tablet) bzw. von 48 auf 36 px (Smartphone) reduziert. Kein Abstandswechsel auf Detailseiten.
-- Hinweistext aktualisiert: Cover und Footer sind nicht mehr als ausstehend gekennzeichnet. Die tatsächlich fehlenden Hörbuchangaben und Ernsts Originalhörprobe bleiben offen, siehe [OFFEN.md](OFFEN.md).
+- **Chronologie:** Die letzte Vorstellung (14.12.2026), Dialoge höherer Art (29.09.2025), Die Geschichte von den Watschlawanen (04.12.2024). Die laufende Produktion „Beim Tanz des Gefreiten“ wird nicht ins Veröffentlichungsportfolio aufgenommen.
+- Alle drei unveränderten 800×800-WebP-Originalcover sind vollständig sichtbar, quadratisch und mit Alttexten versehen. In der Übersicht verlinkt jedes Cover auf die betreffende Detailseite.
+- Die Galerie teilt oberhalb 600 px acht echte CSS-Subgrid-Zeilen: Cover, Titel, Autor, Sprecher, optionale Audiorestaurierung, Genre, Dauer, Entdecken-Link. Unterschiedlich lange Titel und optionale Produktionsangaben beeinflussen so keine folgenden Kartenzeilen. Keine individuellen Buch-Abstandskorrekturen. Auf Smartphones unabhängige kompakte Karten; die leere Produktionszeile wird entfernt. Mobile Coverbreite weiterhin 70 %.
+- „Meine Hörbuchproduktionen“ und der verbindliche Claim bleiben erhalten. Ein weiches Trennzeichen erlaubt ausschließlich „Hörbuch- / produktionen“, wenn das Wort nicht in die verfügbare Breite passt.
+- Alle gelieferten Beschreibungen sind vollständig und wörtlich in Absätzen übernommen; „Persönliche Anmerkung“ bei Dialoge höherer Art separat ausgezeichnet. Sprecher Ernst Scharrer und Audiorestaurierung Andreas Scharrer eindeutig getrennt. Dauer und Erscheinung auf Details ausdrücklich beschriftet und untereinander.
+- Drei Detail-Hörproben: vorhandene Vorstellung-/Watschlawanen-MP3s unverändert weiterverwendet; `001_liebesschwuere.mp3` aus dem Auftrag unverändert lokal ergänzt. [Dateinachweis](evidence/dialoge-audio.json). Die neue Hörprobe ist ca. 4:24 lang; **50 Min.** bezeichnet die gesamte Produktion, nicht die Hörprobe.
+- Ein gemeinsamer Vorschau-Adapter der tatsächlich vorhandenen WordPress-Playerimplementierung nutzt die bestehenden Bordeaux-Regeln für kreisförmigen Play-/Pause-Knopf, Fortschritt und Zeitangaben. Derselbe Adapter wird auf Startseiten-Demo und Details verwendet. Native Audioelemente bleiben als progressive Basis und ohne JavaScript als bedienbarer Fallback erhalten. Kein Autoplay; Start einer weiteren Aufnahme pausiert andere Audioelemente auf derselben Seite.
+- Audible plus Spotify für Die letzte Vorstellung; kanonischer Amazon-Link für Dialoge höherer Art; bestehender Amazon-Link für Watschlawanen. Simon Harth direkt am Autorennamen verlinkt: Grau, normal, unterstrichen, externer Pfeil, neuer Tab, Bordeaux-Hover.
+- Die Farbfolge und exakten vorhandenen Werte bleiben Creme `#faf5ee` → Helles Bordeaux `#f0e5e3` → Creme → Dunkles Bordeaux `#591f30` → Creme. Header, vier Hauptmenüeinträge und gemeinsamer Footer bleiben erhalten. „Andreas spielt auch. ↗“ führt auf https://andreas-scharrer.info/.
+- Startseiten-Demo weiterhin genau zwei Buchpräsentationen, ein mittiger Portfolio-Textlink und kein neuer Hauptmenüeintrag. Der Menüpunkt „Hörbücher“ führt zum Startseitenabschnitt. Der Hero-/Buchtext und die vorhandene Autorenverlinkung sind unverändert. Kein Austausch des echten WordPress-Startseiteninhalts.
+- Sämtliche Buch-Platzhalter und Entwicklungshinweise sind aus den dargestellten Seiten entfernt, einschließlich des obsoleten, nicht mehr genutzten versteckten Rechtsdialogs in der Demo. Die bestehenden Rechtsseiteninhalte bleiben unverändert.
+- Inhalts-Hashes für geänderte CSS-/JS-Dateien vermeiden einen veralteten iPad-Cache. Keine Änderungen der bisherigen grünen/Bordeaux-Originalvarianten, vorhandener WordPress-Dateien oder der Live-Website.
 
-## Tatsächlich technisch überprüft
+## Technisch überprüft
 
-- ZIP-Integrität, Dateityp **WebP**, vollständige Dekodierung und **800×800** bei allen drei Dateien. Die im Projekt gespeicherten Dateibytes stimmen per SHA256 exakt mit den Originaldateien aus dem Nutzer-ZIP überein.
-- Chromium auf allen **sieben Routen** bei **320, 390, 600, 768, 1024 und 1440 px**: kein horizontaler Überlauf, sämtliche Bilder dekodiert, keine Cover-/Footer-Platzhalter. Jede Hörbuchcover-Datei hat im Browser natürliche 800×800 Pixel, `object-fit:contain`, `filter:none` und eine quadratische Darstellung.
-- Galerie 2 Spalten oberhalb 600 px/1 darunter, mobile Coverflächen 70 % Inhaltsbreite. Entdecken-Links der ersten Buchreihe bei allen mehrspaltigen Testbreiten auf gleicher Höhe.
-- Footer-Inhalt und aufgelöste Linkziele auf allen sieben Routen identisch. Actor-Linkadresse, neuer Tab, Sicherheitsattribute, berechnete graue Schriftfarbe/Schriftgewicht 400 und Bordeaux-Hover im Browser geprüft. Cremefarbener Footer auf allen Seiten.
-- **60** relative Linkprüfungen erfolgreich, einschließlich der Vorschau-Rechtseiten. Rechtstext-HTML unverändert mit den bisherigen Quellen verglichen. Vier Hauptmenüpunkte und genau zwei Buchpräsentationen in der Startseiten-Demo erhalten.
-- Beide vorhandenen Detail-Hörproben tatsächlich abgespielt, pausiert und zu 50 % vorgespult. Für Dialoge höherer Art wird keine fremde Aufnahme eingesetzt; die Originalstimme steht noch aus.
-- Farbfolge und volle Sektionsbreiten auf Übersicht/Detailseiten erhalten. Keine JavaScript-/HTTP-Fehler im lokalen abschließenden Lauf. Externe Linkziele/Attribute geprüft, **keine erfolgreiche Erreichbarkeitsprüfung externer Websites behauptet**.
-- Neue CSS-Referenzen tragen Inhalts-Hashes, damit aktualisierte Cover-/Footer-Regeln auch bei zuvor zwischengespeicherten iPad-Styles geladen werden.
-- Generator reproduzierbar, JavaScript-/Python-Syntax und `git diff --check` geprüft. WordPress-Dateien, ursprüngliche grüne/Bordeaux-Varianten und Live-Website bleiben unverändert.
+Der reproduzierbare Browsercheck `tests/portfolio-preview.cjs` verwendet die tatsächliche Dateiauswahl des vorhandenen Pages-Workflows. Der lokale Chromium-Lauf ist als [Ergebnisdatei](evidence/results.json) und in Screenshots dokumentiert. Der zusätzliche [GitHub-Actions-Lauf](https://github.com/DanceAS/Andreas-spricht-2-0/actions/runs/52177584082) hat denselben vollständigen Test sowohl mit Chromium als auch mit **WebKit auf Linux** erfolgreich ausgeführt ([Jobnachweis](evidence/browser-ci.json)). Die nach Browser getrennten Rohbilder und Ergebnisdateien sind dort als Actions-Artefakte bereitgestellt; ihr erneuter Download in diese Cloud wurde vom Netzwerk blockiert.
 
-[Prüfergebnisse](evidence/results.json), [Übersicht/Desktop](evidence/overview-1440.png), [Detail/Smartphone](evidence/die-letzte-vorstellung-390.png), [Dialoge/Smartphone](evidence/dialoge-hoeherer-art-390.png).
+- Alle **sieben Routen** (Übersicht, drei Details, Startseiten-Demo, Impressum und Datenschutz) bei **320, 390, 430, 600, 601, 768, 820, 1024, 1180, 1280 und 1440 px**. Dazu unter anderem Smartphone 390×844, Tablet-Hochformat 768×1024 / 820×1024 und Querformat 1024×768 / 1180×820. Das sind simulierte Viewports, keine echten Geräte.
+- Kein horizontaler Überlauf. Galerie 2 Spalten oberhalb 600 px, 1 Spalte darunter. Alle acht Kartenzeilen der ersten Reihe bei jeder mehrspaltigen Testbreite auf gleicher Höhe; auch Coverober-/unterkanten. Zusätzliche dynamische Prüfung mit längerem Titel und Autor, um gemeinsame Rasterzeilen statt individueller Abstände zu prüfen. Korrekte weiche Trennung bei 320 px.
+- Alle Bilder erfolgreich dekodiert, natürliche 800×800, `object-fit:contain`, `filter:none`, quadratische Darstellung, Original-SHA256 unverändert. [Covernachweis](evidence/cover-originals.json).
+- Vollständige Buchdaten, Beschreibungstexte, Reihenfolge, Autor-/Sprecher-/Restaurierungsangaben und sämtliche Shopadressen gegen die gelieferten Daten geprüft.
+- Alle drei Dateien über den sichtbaren Play-Knopf tatsächlich gestartet (native Abspielzeit steigt), über denselben Knopf pausiert und per Fortschrittsregler auf 50 % vorgespult. Keine Autoplay-Wiedergabe. Start einer zusätzlichen Aufnahme unterbricht die erste. Auch der Wechsel zwischen Startseiten-Hörproben wurde geprüft. Die berechneten Player-Knopfwerte auf Demo und Detail stimmen überein. Native Audioelemente mit `controls` sind auch ohne JavaScript sichtbar; die Wiedergabetests erfolgten über die erweiterte Oberfläche.
+- Interne Links liefern lokal erfolgreiche Antworten; vorhandene Anker geprüft. Cover-/Rücknavigation und Startseiten-Menüpunkt „Hörbücher“ tatsächlich angeklickt. Neue Tabs und `noopener noreferrer` bei redaktionellen externen Links geprüft. Externe Adresswerte stimmen; siehe Einschränkung unten.
+- Footer-Inhalt und aufgelöste Ziele auf allen sieben Routen identisch; Grau, Schriftgewicht 400 und Bordeaux-Hover überprüft. Vier Hauptmenüpunkte und genau zwei Buchpräsentationen der Demo erhalten.
+- Farbfolge und vollbreite Sektionen im Browser bestätigt. Keine JavaScript-/HTTP-Fehler im abschließenden lokalen Browserlauf. Generator wiederholbar; Syntax und `git diff --check` geprüft. Vorschau-Rechtstext-HTML identisch mit der vorhandenen statischen Fassung.
 
 ## Noch offen
 
-Volle Laufzeiten, zwei Inhaltsbeschreibungen, zwei tatsächliche Erscheinungsdaten und die Originalhörprobe von Ernst Scharrer; Genre bei Dialoge höherer Art noch gesondert anzugeben. Die endgültige Chronologie ist daher noch nicht bestätigt. Keine Buchangaben aus Dateidaten/ASINs erfunden.
+- **Ausdrückliche Freigabe dieser aktualisierten Designvorschau.**
+- **Echte iOS-/Safari-Prüfung** auf iPhone/iPad hoch und quer, einschließlich tatsächlicher Geräte-Audioausgabe. Ein Linux-WebKit-Test ersetzt diesen nicht.
+- **Erreichbarkeit externer Ziele:** Direkte Anfragen an Audible, Spotify, Amazon, Autorenwebsite, Facebook und Schauspielwebsite werden vom Cloud-Netzwerkproxy mit CONNECT 403 blockiert. Das ist keine Aussage über den Zustand der Zielseiten. Linkadressen, Kennzeichnung und Attribute sind geprüft; ein erfolgreicher externer Zielabruf wird nicht behauptet. [Anfrageprotokoll](evidence/external-links.json).
+- **Erst nach Freigabe:** separate WordPress-/Twenty-Twenty-Five-Testinstallation; tatsächliche Bearbeitbarkeit aller Inhalte, Cover-/Audioaustausch, vierte Produktion ohne Code, Erhalt manueller Änderungen und der Hauptnavigation, Installation/Wiederholung ohne Duplikate, Rücknahme und Wiederherstellung. Danach geprüftes versioniertes ZIP und Installations-/Pflegeanleitung.
 
-Nicht durchgeführt: neue WordPress-Integration, Editor-/Mediathektausch, vierte Produktion über native Vorlage, Wiederholungs-/Bestandsschutz-/Rücknahmetests des noch nicht gebauten Updateplugins und echter iOS-/Safari-Test. Dafür gibt es **keine** Erfolgsbehauptung. Das endgültige ZIP folgt erst nach Designfreigabe und tatsächlicher technischer Abnahme; [Konzept](KONZEPT.md).
+Für die Designstufe fehlt keine gelieferte Buchdatei oder Buchinformation. Es wurde kein fertiges WordPress-Update erstellt und nichts auf der Live-Website installiert.
 
-## Vorschau-Adressen
+## Direkte Vorschau-Links
 
-- [Übersicht](https://danceas.github.io/Andreas-spricht-2-0/bordeaux/portfolio-vorschau/)
+- [Hörbuchübersicht](https://danceas.github.io/Andreas-spricht-2-0/bordeaux/portfolio-vorschau/)
 - [Die letzte Vorstellung](https://danceas.github.io/Andreas-spricht-2-0/bordeaux/portfolio-vorschau/die-letzte-vorstellung/)
-- [Watschlawanen](https://danceas.github.io/Andreas-spricht-2-0/bordeaux/portfolio-vorschau/watschlawanen/)
 - [Dialoge höherer Art](https://danceas.github.io/Andreas-spricht-2-0/bordeaux/portfolio-vorschau/dialoge-hoeherer-art/)
-- [Startseiten-Demo](https://danceas.github.io/Andreas-spricht-2-0/bordeaux/portfolio-vorschau/startseite/#hoerbuecher)
+- [Die Geschichte von den Watschlawanen](https://danceas.github.io/Andreas-spricht-2-0/bordeaux/portfolio-vorschau/watschlawanen/)
+- [Startseiten-Demo mit Portfolio-Link](https://danceas.github.io/Andreas-spricht-2-0/bordeaux/portfolio-vorschau/startseite/#hoerbuecher)
 
-Die aktualisierte Vorschau wurde über den bestehenden GitHub-Pages-Workflow erfolgreich veröffentlicht: Commit `5be39c0`, [Deployment-Nachweis](https://github.com/DanceAS/Andreas-spricht-2-0/actions/runs/52148491590). Auf `main` änderte sich nur der isolierte Portfolio-Vorschauordner. PR #24 dokumentiert Konzept und Prüfstand; kein PR-Merge und keine Änderungen an WordPress oder der Live-Website.
+[PR #24](https://github.com/DanceAS/Andreas-spricht-2-0/pull/24) bleibt offen; kein automatischer Merge. Die Vorschau wird ausschließlich über den vorhandenen GitHub-Pages-Workflow bereitgestellt.
+
+
+Ausgewählte lokale Bildschirmaufnahmen: [Übersicht/Tablet quer](evidence/overview-1024.png), [Übersicht/Smartphone](evidence/overview-390.png), [Übersicht/Desktop](evidence/overview-1440.png), [Dialoge/Smartphone](evidence/dialoge-hoeherer-art-390.png), [Vorstellung/Smartphone](evidence/die-letzte-vorstellung-390.png), [Watschlawanen/Smartphone](evidence/watschlawanen-390.png).
+
+
+## Bereitstellung
+
+Die finale statische Vorschau ist über den **bestehenden** Pages-Workflow erfolgreich bereitgestellt: main-Commit `d3b3814`, [Pages-Lauf 52177833963](https://github.com/DanceAS/Andreas-spricht-2-0/actions/runs/52177833963), [Deploymentnachweis](evidence/pages-deployment.json). Auf main wurden ausschließlich Dateien im isolierten Ordner `bordeaux/portfolio-vorschau/` geändert. Der veröffentlichte Vorschauordner entspricht dem geprüften Stand von PR #24; [Bestandsschutz-/Umfangsnachweis](evidence/scope.json).
+
+Die GitHub-Deploymentmeldung ist bestätigt. Ein direkter öffentlicher Seitenabruf aus dieser Cloud wird nicht als zusätzlicher Endgerätetest ausgegeben. Maßgeblich für die technische Designprüfung sind die tatsächlichen lokalen/CI-Browserläufe mit exakt derselben Dateiauswahl wie beim Pages-Build; die anschließende echte iPad-/iPhone-Abnahme bleibt offen.

@@ -1,13 +1,11 @@
 {
+  "engine": "chromium",
   "wordpressTested": false,
   "realSafariTested": false,
   "coverFilesAvailable": true,
   "originalCoverHashesMatch": true,
   "externalTargetsReachabilityTested": false,
-  "datesIncomplete": [
-    "watschlawanen",
-    "dialoge-hoeherer-art"
-  ],
+  "datesIncomplete": [],
   "layouts": [
     {
       "route": "",
@@ -19,7 +17,15 @@
     },
     {
       "route": "",
+      "width": 430
+    },
+    {
+      "route": "",
       "width": 600
+    },
+    {
+      "route": "",
+      "width": 601
     },
     {
       "route": "",
@@ -27,7 +33,19 @@
     },
     {
       "route": "",
+      "width": 820
+    },
+    {
+      "route": "",
       "width": 1024
+    },
+    {
+      "route": "",
+      "width": 1180
+    },
+    {
+      "route": "",
+      "width": 1280
     },
     {
       "route": "",
@@ -43,7 +61,15 @@
     },
     {
       "route": "die-letzte-vorstellung/",
+      "width": 430
+    },
+    {
+      "route": "die-letzte-vorstellung/",
       "width": 600
+    },
+    {
+      "route": "die-letzte-vorstellung/",
+      "width": 601
     },
     {
       "route": "die-letzte-vorstellung/",
@@ -51,37 +77,25 @@
     },
     {
       "route": "die-letzte-vorstellung/",
+      "width": 820
+    },
+    {
+      "route": "die-letzte-vorstellung/",
       "width": 1024
+    },
+    {
+      "route": "die-letzte-vorstellung/",
+      "width": 1180
+    },
+    {
+      "route": "die-letzte-vorstellung/",
+      "width": 1280
     },
     {
       "route": "die-letzte-vorstellung/",
       "width": 1440
     },
     {
-      "route": "watschlawanen/",
-      "width": 320
-    },
-    {
-      "route": "watschlawanen/",
-      "width": 390
-    },
-    {
-      "route": "watschlawanen/",
-      "width": 600
-    },
-    {
-      "route": "watschlawanen/",
-      "width": 768
-    },
-    {
-      "route": "watschlawanen/",
-      "width": 1024
-    },
-    {
-      "route": "watschlawanen/",
-      "width": 1440
-    },
-    {
       "route": "dialoge-hoeherer-art/",
       "width": 320
     },
@@ -91,7 +105,15 @@
     },
     {
       "route": "dialoge-hoeherer-art/",
+      "width": 430
+    },
+    {
+      "route": "dialoge-hoeherer-art/",
       "width": 600
+    },
+    {
+      "route": "dialoge-hoeherer-art/",
+      "width": 601
     },
     {
       "route": "dialoge-hoeherer-art/",
@@ -99,13 +121,69 @@
     },
     {
       "route": "dialoge-hoeherer-art/",
+      "width": 820
+    },
+    {
+      "route": "dialoge-hoeherer-art/",
       "width": 1024
+    },
+    {
+      "route": "dialoge-hoeherer-art/",
+      "width": 1180
+    },
+    {
+      "route": "dialoge-hoeherer-art/",
+      "width": 1280
     },
     {
       "route": "dialoge-hoeherer-art/",
       "width": 1440
     },
     {
+      "route": "watschlawanen/",
+      "width": 320
+    },
+    {
+      "route": "watschlawanen/",
+      "width": 390
+    },
+    {
+      "route": "watschlawanen/",
+      "width": 430
+    },
+    {
+      "route": "watschlawanen/",
+      "width": 600
+    },
+    {
+      "route": "watschlawanen/",
+      "width": 601
+    },
+    {
+      "route": "watschlawanen/",
+      "width": 768
+    },
+    {
+      "route": "watschlawanen/",
+      "width": 820
+    },
+    {
+      "route": "watschlawanen/",
+      "width": 1024
+    },
+    {
+      "route": "watschlawanen/",
+      "width": 1180
+    },
+    {
+      "route": "watschlawanen/",
+      "width": 1280
+    },
+    {
+      "route": "watschlawanen/",
+      "width": 1440
+    },
+    {
       "route": "startseite/",
       "width": 320
     },
@@ -115,7 +193,15 @@
     },
     {
       "route": "startseite/",
+      "width": 430
+    },
+    {
+      "route": "startseite/",
       "width": 600
+    },
+    {
+      "route": "startseite/",
+      "width": 601
     },
     {
       "route": "startseite/",
@@ -123,7 +209,19 @@
     },
     {
       "route": "startseite/",
+      "width": 820
+    },
+    {
+      "route": "startseite/",
       "width": 1024
+    },
+    {
+      "route": "startseite/",
+      "width": 1180
+    },
+    {
+      "route": "startseite/",
+      "width": 1280
     },
     {
       "route": "startseite/",
@@ -139,7 +237,15 @@
     },
     {
       "route": "impressum/",
+      "width": 430
+    },
+    {
+      "route": "impressum/",
       "width": 600
+    },
+    {
+      "route": "impressum/",
+      "width": 601
     },
     {
       "route": "impressum/",
@@ -147,7 +253,19 @@
     },
     {
       "route": "impressum/",
+      "width": 820
+    },
+    {
+      "route": "impressum/",
       "width": 1024
+    },
+    {
+      "route": "impressum/",
+      "width": 1180
+    },
+    {
+      "route": "impressum/",
+      "width": 1280
     },
     {
       "route": "impressum/",
@@ -163,7 +281,15 @@
     },
     {
       "route": "datenschutz/",
+      "width": 430
+    },
+    {
+      "route": "datenschutz/",
       "width": 600
+    },
+    {
+      "route": "datenschutz/",
+      "width": 601
     },
     {
       "route": "datenschutz/",
@@ -171,7 +297,19 @@
     },
     {
       "route": "datenschutz/",
+      "width": 820
+    },
+    {
+      "route": "datenschutz/",
       "width": 1024
+    },
+    {
+      "route": "datenschutz/",
+      "width": 1180
+    },
+    {
+      "route": "datenschutz/",
+      "width": 1280
     },
     {
       "route": "datenschutz/",
@@ -181,14 +319,28 @@
   "audio": [
     {
       "route": "die-letzte-vorstellung/",
-      "playPauseSeek": true
+      "duration": 68.62525,
+      "playPauseSeek": true,
+      "singlePlayback": true
+    },
+    {
+      "route": "dialoge-hoeherer-art/",
+      "duration": 264.56325,
+      "playPauseSeek": true,
+      "singlePlayback": true
     },
     {
       "route": "watschlawanen/",
-      "playPauseSeek": true
+      "duration": 98.089002,
+      "playPauseSeek": true,
+      "singlePlayback": true
     }
   ],
-  "links": 60,
+  "links": 63,
+  "longContentSharedGrid": true,
+  "navigationClicked": true,
+  "playerMatchesHome": true,
+  "nativeFallback": true,
   "authorLinkStyle": {
     "color": "rgb(120, 107, 112)",
     "weight": "400",
@@ -199,7 +351,7 @@
   "mobileCoverWidthPercent": 70,
   "footerIdenticalAcrossRoutes": true,
   "footerLinkStyleAndHover": true,
-  "discoveryLinksAligned": true,
+  "allEightCardTracksAligned": true,
   "galleryBottomPadding": {
     "desktop": 48,
     "mobile": 36

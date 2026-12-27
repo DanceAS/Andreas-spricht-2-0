@@ -1,0 +1,23 @@
+{
+  "comparison_base": "e9fc5e9",
+  "unchanged_paths": [
+    "index.html",
+    "styles.css",
+    "content.js",
+    "app.js",
+    "assets",
+    "bordeaux/index.html",
+    "bordeaux/styles.css",
+    "bordeaux/hero-image-v2.css",
+    "bordeaux/assets",
+    "bordeaux/impressum",
+    "bordeaux/datenschutz",
+    "wordpress"
+  ],
+  "differences": [],
+  "published_preview_matches_review_branch": true,
+  "wordpress_integration_tested": false,
+  "live_site_modified": false,
+  "generator_deterministic": true,
+  "legal_main_html_identical_to_original": true
+}
