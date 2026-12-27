@@ -1,0 +1,6 @@
+/* Button, progress and time styling are inherited unchanged from the home page. */
+.portfolio-page .player figure { margin:0; width:100%; }
+.portfolio-page .player audio { width:100%; }
+.portfolio-page .player.is-enhanced figure { display:contents; }
+.portfolio-page .player.is-enhanced audio { display:none; }
+.portfolio-page .portfolio-audio .player { grid-column:auto; width:100%; max-width:none; }
