@@ -7,3 +7,6 @@ __pycache__/
 # Isolierte WordPress-Testumgebung: niemals Zugangsdaten versionieren.
 wordpress/.env
 wordpress/.local-assets/
+
+# Original input files are already versioned in bordeaux/assets; builder copies them.
+wordpress/portfolio/plugin/media/

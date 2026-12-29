@@ -1,0 +1,28 @@
+{
+  "source_archive": "Andreas_spricht_Hoerbuchcover_3.zip",
+  "archive_sha256": "a4be46c5f1a174cb6d700a7f4a01ec746afadc14411e33aeb685bb84d45e68db",
+  "unchanged_originals": true,
+  "files": {
+    "dialoge-hoeherer-art-hoerbuch.webp": {
+      "sha256": "8e073684972577cad2dc0aceb0031853f923e1c29ef62fd0ee962e25c80f600d",
+      "bytes": 144600,
+      "width": 800,
+      "height": 800,
+      "format": "WEBP"
+    },
+    "die-letzte-vorstellung-hoerbuch.webp": {
+      "sha256": "b859a8865471c05d252e1d0806189a4f554d8fb8f9f5bf0ff16584d389856e79",
+      "bytes": 139008,
+      "width": 800,
+      "height": 800,
+      "format": "WEBP"
+    },
+    "watschlawanen-hoerbuch.webp": {
+      "sha256": "c4b464944841c75a04bca0814b09234e20989b8c28df0e90ea260363541c65ae",
+      "bytes": 120978,
+      "width": 800,
+      "height": 800,
+      "format": "WEBP"
+    }
+  }
+}

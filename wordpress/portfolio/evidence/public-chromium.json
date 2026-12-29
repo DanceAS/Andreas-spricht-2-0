@@ -1,0 +1,137 @@
+{
+  "engine": "chromium",
+  "realAppleDevice": false,
+  "viewports": [
+    {
+      "width": 320,
+      "suffix": ""
+    },
+    {
+      "width": 320,
+      "suffix": "die-letzte-vorstellung/"
+    },
+    {
+      "width": 320,
+      "suffix": "dialoge-hoeherer-art/"
+    },
+    {
+      "width": 320,
+      "suffix": "watschlawanen/"
+    },
+    {
+      "width": 390,
+      "suffix": ""
+    },
+    {
+      "width": 390,
+      "suffix": "die-letzte-vorstellung/"
+    },
+    {
+      "width": 390,
+      "suffix": "dialoge-hoeherer-art/"
+    },
+    {
+      "width": 390,
+      "suffix": "watschlawanen/"
+    },
+    {
+      "width": 768,
+      "suffix": ""
+    },
+    {
+      "width": 768,
+      "suffix": "die-letzte-vorstellung/"
+    },
+    {
+      "width": 768,
+      "suffix": "dialoge-hoeherer-art/"
+    },
+    {
+      "width": 768,
+      "suffix": "watschlawanen/"
+    },
+    {
+      "width": 820,
+      "suffix": ""
+    },
+    {
+      "width": 820,
+      "suffix": "die-letzte-vorstellung/"
+    },
+    {
+      "width": 820,
+      "suffix": "dialoge-hoeherer-art/"
+    },
+    {
+      "width": 820,
+      "suffix": "watschlawanen/"
+    },
+    {
+      "width": 1024,
+      "suffix": ""
+    },
+    {
+      "width": 1024,
+      "suffix": "die-letzte-vorstellung/"
+    },
+    {
+      "width": 1024,
+      "suffix": "dialoge-hoeherer-art/"
+    },
+    {
+      "width": 1024,
+      "suffix": "watschlawanen/"
+    },
+    {
+      "width": 1180,
+      "suffix": ""
+    },
+    {
+      "width": 1180,
+      "suffix": "die-letzte-vorstellung/"
+    },
+    {
+      "width": 1180,
+      "suffix": "dialoge-hoeherer-art/"
+    },
+    {
+      "width": 1180,
+      "suffix": "watschlawanen/"
+    },
+    {
+      "width": 1440,
+      "suffix": ""
+    },
+    {
+      "width": 1440,
+      "suffix": "die-letzte-vorstellung/"
+    },
+    {
+      "width": 1440,
+      "suffix": "dialoge-hoeherer-art/"
+    },
+    {
+      "width": 1440,
+      "suffix": "watschlawanen/"
+    }
+  ],
+  "audio": [
+    {
+      "slug": "die-letzte-vorstellung",
+      "duration": 68.62525,
+      "played": true
+    },
+    {
+      "slug": "dialoge-hoeherer-art",
+      "duration": 264.56325,
+      "played": true
+    },
+    {
+      "slug": "watschlawanen",
+      "duration": 98.089002,
+      "played": true
+    }
+  ],
+  "links": 8,
+  "anonymousAccess": true
+}

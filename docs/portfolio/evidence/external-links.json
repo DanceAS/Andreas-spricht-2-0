@@ -1,0 +1,54 @@
+{
+  "method": "HEAD via cloud network; proxy rejection is not a failure of the destination",
+  "results": [
+    {
+      "url": "https://andreas-scharrer.info/",
+      "exitCode": 56,
+      "response": "HTTP/1.1 403 Forbidden\ncontent-length: 16\ncontent-type: text/plain\ndate: Sun, 27 Dec 2026 21:52:13 GMT\nserver: envoy\nconnection: close",
+      "error": "curl: (56) CONNECT tunnel failed, response 403",
+      "reachableConfirmed": false
+    },
+    {
+      "url": "https://open.spotify.com/show/4O8KDxh7DUiZPIIzpEDW0T",
+      "exitCode": 56,
+      "response": "HTTP/1.1 403 Forbidden\ncontent-length: 16\ncontent-type: text/plain\ndate: Sun, 27 Dec 2026 21:52:13 GMT\nserver: envoy\nconnection: close",
+      "error": "curl: (56) CONNECT tunnel failed, response 403",
+      "reachableConfirmed": false
+    },
+    {
+      "url": "https://simon-harth.de/",
+      "exitCode": 56,
+      "response": "HTTP/1.1 403 Forbidden\ncontent-length: 16\ncontent-type: text/plain\ndate: Sun, 27 Dec 2026 21:52:13 GMT\nserver: envoy\nconnection: close",
+      "error": "curl: (56) CONNECT tunnel failed, response 403",
+      "reachableConfirmed": false
+    },
+    {
+      "url": "https://www.amazon.de/dp/B0DPJNWWDB",
+      "exitCode": 56,
+      "response": "HTTP/1.1 403 Forbidden\ncontent-length: 16\ncontent-type: text/plain\ndate: Sun, 27 Dec 2026 21:52:13 GMT\nserver: envoy\nconnection: close",
+      "error": "curl: (56) CONNECT tunnel failed, response 403",
+      "reachableConfirmed": false
+    },
+    {
+      "url": "https://www.amazon.de/dp/B0FSTD7RSQ/",
+      "exitCode": 56,
+      "response": "HTTP/1.1 403 Forbidden\ncontent-length: 16\ncontent-type: text/plain\ndate: Sun, 27 Dec 2026 21:52:13 GMT\nserver: envoy\nconnection: close",
+      "error": "curl: (56) CONNECT tunnel failed, response 403",
+      "reachableConfirmed": false
+    },
+    {
+      "url": "https://www.audible.de/pd/Die-letzte-Vorstellung-Hoerbuch/B0HV9Y6CM5",
+      "exitCode": 56,
+      "response": "HTTP/1.1 403 Forbidden\ncontent-length: 16\ncontent-type: text/plain\ndate: Sun, 27 Dec 2026 21:52:13 GMT\nserver: envoy\nconnection: close",
+      "error": "curl: (56) CONNECT tunnel failed, response 403",
+      "reachableConfirmed": false
+    },
+    {
+      "url": "https://www.facebook.com/share/1FAiZjagMg/?mibextid=wwXIfr",
+      "exitCode": 56,
+      "response": "HTTP/1.1 403 Forbidden\ncontent-length: 16\ncontent-type: text/plain\ndate: Sun, 27 Dec 2026 21:52:13 GMT\nserver: envoy\nconnection: close",
+      "error": "curl: (56) CONNECT tunnel failed, response 403",
+      "reachableConfirmed": false
+    }
+  ]
+}

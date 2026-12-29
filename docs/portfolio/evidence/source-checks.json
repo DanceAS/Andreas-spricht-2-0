@@ -1,0 +1,32 @@
+[
+  {
+    "url": "https://andreas-spricht.de/",
+    "http_code": "000",
+    "exit_code": 56,
+    "error": "curl: (56) CONNECT tunnel failed, response 403"
+  },
+  {
+    "url": "https://simon-harth.de/",
+    "http_code": "000",
+    "exit_code": 56,
+    "error": "curl: (56) CONNECT tunnel failed, response 403"
+  },
+  {
+    "url": "https://www.audible.de/pd/Die-letzte-Vorstellung-Hoerbuch/B0HV9Y6CM5",
+    "http_code": "000",
+    "exit_code": 56,
+    "error": "curl: (56) CONNECT tunnel failed, response 403"
+  },
+  {
+    "url": "https://www.amazon.de/dp/B0DPJNWWDB",
+    "http_code": "000",
+    "exit_code": 56,
+    "error": "curl: (56) CONNECT tunnel failed, response 403"
+  },
+  {
+    "url": "https://www.amazon.de/Dialoge-h%C3%B6herer-Art-H%C3%A4ichera-Franken/dp/B0FSTD7RSQ/",
+    "http_code": "000",
+    "exit_code": 56,
+    "error": "curl: (56) CONNECT tunnel failed, response 403"
+  }
+]

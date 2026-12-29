@@ -1,0 +1,12 @@
+const fs=require('fs'),cp=require('child_process'),assert=require('assert/strict');
+const wp=(...a)=>cp.execFileSync('wordpress/portfolio/tests/wp.sh',a,{encoding:'utf8',stdio:['ignore','pipe','pipe']});assert.equal(wp('eval','echo wp_get_environment_type()." ".home_url();').trim(),'local http://127.0.0.1:8890');
+const d=['compose','--env-file','work/portfolio-wp/.env','-f','wordpress/portfolio/tests/compose.yml'];
+cp.execFileSync('docker',[...d,'exec','-T','wordpress','php','-r',`$root='/var/www/html/wp-content/';$target=$root.'.portfolio-recovery-'.bin2hex(random_bytes(6));mkdir($target);file_put_contents($target.'/.htaccess','Deny from all');if(!rename($root.'uploads',$target.'/uploads')||!rename($root.'themes/andreas-spricht-bordeaux',$target.'/theme'))exit(1);`]);
+cp.execFileSync('docker',[...d,'exec','-T','wordpress','tar','-C','/var/www/html/wp-content','-xf','-'],{input:fs.readFileSync('work/portfolio-wp/files-before.tar'),maxBuffer:128*1024*1024});
+cp.execFileSync('docker',[...d,'exec','-T','db','sh','-c','MYSQL_PWD="$MARIADB_PASSWORD" exec mariadb --user=wordpress --skip-ssl wordpress'],{input:fs.readFileSync('work/portfolio-wp/before.sql'),stdio:['pipe','pipe','pipe']});
+if(wp('plugin','list','--field=name').split('\n').includes('andreas-portfolio-update'))wp('plugin','delete','andreas-portfolio-update');
+const tar=cp.execFileSync('docker',[...d,'exec','-T','wordpress','tar','-C','/var/www/html/wp-content','-cf','-','uploads','themes/andreas-spricht-bordeaux'],{maxBuffer:128*1024*1024});fs.writeFileSync('work/portfolio-wp/files-restored.tar',tar);
+const compare=cp.execFileSync('python3',['-c',`import tarfile,hashlib,json\ndef read(p):\n with tarfile.open(p) as t:return {m.name:hashlib.sha256(t.extractfile(m).read()).hexdigest() for m in t if m.isfile()}\na=read('work/portfolio-wp/files-before.tar');b=read('work/portfolio-wp/files-restored.tar');assert a==b;print(json.dumps({'fileCount':len(a),'fileBytesRestored':True}))`],{encoding:'utf8'});
+assert.equal(JSON.parse(wp('eval','echo wp_json_encode(get_option("as_portfolio_update_v1"));')),false);
+assert.deepEqual(JSON.parse(wp('eval-file','/repo/wordpress/portfolio/tests/snapshot.php')),JSON.parse(fs.readFileSync('work/portfolio-wp/before.json')));
+fs.writeFileSync('work/portfolio-wp/evidence/recovery.json',compare);console.log(compare.trim());

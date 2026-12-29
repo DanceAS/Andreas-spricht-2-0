@@ -1,0 +1,10 @@
+[
+    "regular-wordpress-design-entries-do-not-block",
+    "missing-and-ambiguous-home-position-fall-back-without-home-rewrite",
+    "existing-page-slug-collision-blocked",
+    "unknown-theme-file-not-overwritten",
+    "missing-shared-parts-blocked",
+    "unauthorized-import-blocked",
+    "backup-and-stale-review-required",
+    "duplicate-original-media-not-auto-selected"
+]

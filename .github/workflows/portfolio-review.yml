@@ -1,0 +1,47 @@
+name: Portfolio-Vorschau prüfen
+on:
+  pull_request:
+    paths:
+      - 'bordeaux/portfolio-vorschau/**'
+      - 'scripts/build_portfolio*'
+      - 'tests/*portfolio*'
+      - '.github/workflows/portfolio-review.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Browserwerkzeuge installieren
+        run: |
+          npm install --prefix work/portfolio/tooling --no-save playwright@1.66.0
+          work/portfolio/tooling/node_modules/.bin/playwright install --with-deps ${{ matrix.browser }}
+      - name: Statische Veröffentlichung nachbilden
+        run: python3 scripts/build_portfolio_test_site.py
+      - name: Responsive Darstellung und Audio prüfen
+        env:
+          NODE_PATH: work/portfolio/tooling/node_modules
+          AS_BROWSER: ${{ matrix.browser }}
+        run: |
+          node tests/serve-portfolio-preview.mjs > /tmp/portfolio-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3001/bordeaux/portfolio-vorschau/ > /dev/null; then break; fi
+            sleep 1
+          done
+          node tests/portfolio-preview.cjs
+      - name: Prüfergebnisse sichern
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-${{ matrix.browser }}
+          path: work/portfolio/evidence/${{ matrix.browser }}/
