@@ -1,0 +1,38 @@
+name: WordPress-Portfolio in WebKit prüfen
+on:
+  pull_request:
+    paths:
+      - 'wordpress/portfolio/**'
+      - 'scripts/build_portfolio_update.py'
+      - '.github/workflows/wordpress-portfolio.yml'
+permissions:
+  contents: read
+jobs:
+  wordpress-webkit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: WebKit bereitstellen
+        run: |
+          npm install --prefix work/portfolio/tooling --no-save playwright@1.66.0
+          work/portfolio/tooling/node_modules/.bin/playwright install --with-deps webkit
+      - name: Separate WordPress-Installation aufbauen
+        run: bash wordpress/portfolio/tests/setup.sh
+      - name: Update ausschließlich im lokalen Test-WordPress ausführen
+        run: |
+          wordpress/portfolio/tests/wp.sh plugin install /repo/wordpress/portfolio/releases/andreas-portfolio-update-1.0.0.zip --activate
+          wordpress/portfolio/tests/wp.sh eval 'if(wp_get_environment_type()!=="local"||home_url()!=="http://127.0.0.1:8890")throw new RuntimeException("Only isolated test site");wp_set_current_user(get_user_by("login","portfolio_test")->ID);$p=asp_plan();asp_apply($p["fingerprint"],true);'
+      - name: Öffentliches Frontend und tatsächliche Audiowiedergabe in WebKit
+        env:
+          NODE_PATH: work/portfolio/tooling/node_modules
+          AS_BROWSER: webkit
+        run: node wordpress/portfolio/tests/public.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wordpress-webkit-evidence
+          path: work/portfolio-wp/evidence/

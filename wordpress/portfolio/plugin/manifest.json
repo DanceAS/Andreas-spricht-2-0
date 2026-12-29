@@ -1,0 +1,53 @@
+{
+  "version": "1.0.0",
+  "files": {
+    "portfolio.php": {
+      "before": null,
+      "after": "5d9e75d00c02fc137a862579b6d237a0547d6dcb306611e96e88d02b5b4789a0"
+    },
+    "portfolio.css": {
+      "before": null,
+      "after": "6bf9721434131610945e419fa3cc7e1d1a2525000fb4362714ebfce6774e33e5"
+    },
+    "player.js": {
+      "before": "e6761a7a994dc7795ccfe7795cef347a0e3e47f88e99d58671dadd07813ec994",
+      "after": "59fd479aeb2589fd0f1c60f4058b60330c248fd2d2c943fd50915f6f9033487c"
+    },
+    "functions.php": {
+      "before": "c598a92f98929e88a944dea8f9dca9ebc8a67607377b77880bb9eaf256221fb5",
+      "after": "e1cdf6a673aa7bec36b537c70868bd3266bf4218ecc06dd46d7ce9ff7bd7ea87"
+    }
+  },
+  "media": {
+    "die-letzte-vorstellung-hoerbuch.webp": {
+      "sha256": "b859a8865471c05d252e1d0806189a4f554d8fb8f9f5bf0ff16584d389856e79",
+      "bytes": 139008,
+      "alt": "Original-Hörbuchcover: Die letzte Vorstellung von Simon Harth"
+    },
+    "hoerprobe-letzte-vorstellung.mp3": {
+      "sha256": "1d36b6b6c5dc8f7bbfd7386cf7e253c5a5ded59066d9b118aa6e7a4020a540d3",
+      "bytes": 1647006,
+      "alt": ""
+    },
+    "dialoge-hoeherer-art-hoerbuch.webp": {
+      "sha256": "8e073684972577cad2dc0aceb0031853f923e1c29ef62fd0ee962e25c80f600d",
+      "bytes": 144600,
+      "alt": "Original-Hörbuchcover: Dialoge höherer Art von Ernst Scharrer"
+    },
+    "001_liebesschwuere.mp3": {
+      "sha256": "b081e035298c36bad65c4af251cffd0a091e2773a8edfb4eb37fd5113d4d3c01",
+      "bytes": 6349518,
+      "alt": ""
+    },
+    "watschlawanen-hoerbuch.webp": {
+      "sha256": "c4b464944841c75a04bca0814b09234e20989b8c28df0e90ea260363541c65ae",
+      "bytes": 120978,
+      "alt": "Original-Hörbuchcover: Die Geschichte von den Watschlawanen von Ernst Scharrer"
+    },
+    "hoerprobe-watschlawanen-kapitel-4.mp3": {
+      "sha256": "d42470f54bf4c667dfddaefb3d57b6a38444f8f27f30b4c88e3fdc126cca83a2",
+      "bytes": 1930750,
+      "alt": ""
+    }
+  }
+}
