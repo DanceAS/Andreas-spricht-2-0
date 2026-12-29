@@ -2,6 +2,12 @@
 
 Das Paket erweitert die bestehende Installation mit Twenty Twenty-Five und dem aktiven Child-Theme **Andreas spricht Bordeaux 0.3.1**. Es ist **kein Theme-Austausch und kein Erstimport**. Das alte Theme-ZIP 0.3.1 und das Erstimport-Plugin hierfür nicht erneut installieren.
 
+## Kurzablauf
+
+**Zunächst auf einer getrennten Kopie der aktuellen Installation:** vollständige Datei-/DB-Sicherung → ZIP unter **Plugins → Installieren → Plugin hochladen** installieren/aktivieren → **Werkzeuge → Hörbuchportfolio** → Vorprüfung lesen → Sicherungsbestätigung setzen und Ergänzung starten → Seiten, Links und Hörproben prüfen. Erst nach ausdrücklicher Freigabe auf der Live-Installation wiederholen.
+
+Das ZIP ist etwa **8,4 MB** groß; das Upload-Limit muss darüber liegen. [Geprüfte Versionen, Ergebnisse und Grenzen](TEST-REPORT.md).
+
 ## Vor einer Installation
 
 **Die Live-Installation ist weiterhin nicht freigegeben.** Das Paket zunächst auf einer getrennten Kopie der aktuellen WordPress-Installation erproben. Eine erfolgreiche lokale Prüfung ersetzt nicht die Prüfung des tatsächlich vorhandenen Bestands.

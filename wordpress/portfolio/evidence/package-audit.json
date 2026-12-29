@@ -1,0 +1,22 @@
+{
+  "version": "1.0.0",
+  "zipSha256": "5f8d0a1fbf317d9ffa2bdb151ab0837ef94026aa79ecb83445c802fe35d80b52",
+  "bytes": 8406112,
+  "entryCount": 16,
+  "zipMatchesActualAdminTest": true,
+  "crcAndAllPayloadMediaHashesMatch": true,
+  "baseline": "2c081f6",
+  "protectedPaths": [
+    "wordpress/theme",
+    "wordpress/content",
+    "wordpress/updates",
+    "bordeaux",
+    "index.html",
+    "styles.css",
+    "content.js",
+    "app.js",
+    ".github/workflows/pages.yml"
+  ],
+  "changedProtectedPaths": [],
+  "liveWebsiteModified": false
+}

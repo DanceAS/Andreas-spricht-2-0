@@ -1,4 +1,8 @@
-# Hörbuchportfolio – Konzept und Freigabestand
+# Hörbuchportfolio – vereinbartes Installationskonzept
+
+## Aktueller Stand
+
+Die Designfreigabe ist erteilt. Dieses ursprünglich vor der Implementierung formulierte Konzept ist umgesetzt; Zukunftsformulierungen unten dokumentieren den damaligen Plan. Das Update-ZIP 1.0.0 und die tatsächlich bestandenen WordPress-Prüfungen sind im [aktuellen Abschlussbericht](../../wordpress/portfolio/TEST-REPORT.md) dokumentiert. Bei bearbeiteten/zusätzlichen abhängigen Inhalten hält die Rücknahme konservativ vor dem Entfernen an, statt verbundene Seiten zu beschädigen. Keine Live-Freigabe und kein Merge.
 
 ## Vereinbart
 
@@ -25,7 +29,7 @@ Der aktuelle Live-Inhalt und die Mediathek sind hier **nicht verifiziert**: Der 
 
 ## Ein einziges ZIP: vorgesehenes sicheres Verfahren
 
-Ein reines Theme-ZIP kann neue Datenbankseiten nicht anlegen. Vorgesehen ist deshalb ein **temporäres Admin-Updateplugin**, vorläufiger Dateiname `andreas-portfolio-update-1.0.0.zip`. Dieses ZIP existiert noch nicht und wird erst **nach Designfreigabe und erfolgreichen separaten WordPress-Tests** bereitgestellt. Das ist ein gezielter Erweiterungslauf, keine Wiederverwendung des Erstimports.
+Ein reines Theme-ZIP kann neue Datenbankseiten nicht anlegen. Vorgesehen ist deshalb ein **temporäres Admin-Updateplugin**, vorläufiger Dateiname `andreas-portfolio-update-1.0.0.zip`. Dieses ZIP ist nach Designfreigabe und den ausgewiesenen separaten WordPress-Tests unter `wordpress/portfolio/releases/` bereitgestellt. Das ist ein gezielter Erweiterungslauf, keine Wiederverwendung des Erstimports.
 
 1. Nach Installation zunächst nur lesende Vorprüfung. Berechtigung/Nonce, Single-Site, aktives Child/Parent, tatsächliche Startseiten-ID, freie URLs, vorhandene Seiten/Medien, editierbare Theme-Dateien, Konfiguration und Sicherungsbestätigung prüfen. Kein Schreiben bei bloßer Pluginaktivierung. Änderungsliste und erkannte IDs im Admin anzeigen; erst ein bewusster Start löst Änderungen aus.
 2. Originalcover zunächst in der Mediathek suchen: vorhandene Zuordnung, Dateiname, Dateityp/800×800 und Original-Dateihash prüfen. Bei passenden vorhandenen Medien deren IDs wiederverwenden, Alttexte nicht unaufgefordert überschreiben. Bei Namenskollision mit abweichenden Bytes oder mehreren Kandidaten Auswahl/Abbruch statt Duplikat. Nur tatsächlich fehlende Originale importieren; nach Wiederholung über eigene gespeicherte Zuordnung wiederfinden.
@@ -38,7 +42,7 @@ Ein reines Theme-ZIP kann neue Datenbankseiten nicht anlegen. Vorgesehen ist des
 9. Prüfpunkte, Paketversion, erzeugte IDs und Vorher-/Nachher-Hashes privat festhalten. Abgebrochene Läufe kontrolliert wiederaufnehmen, keine Duplikate. Neue Medien/Dateien nicht als bereits erfolgreich verbuchen, bevor Erstellung und Prüfung vollständig abgeschlossen sind.
 10. Rücknahme nur eigener **unverändert gebliebener** Ergänzungen anhand gespeicherter IDs/Hashes. Aktuelle redaktionelle Bearbeitungen nicht löschen. Startseitenlink nur gezielt entfernen, kein altes Komplettbackup über neue Texte legen. Vorherige Dateien nur zurückspielen, wenn seit Installation nicht anderweitig geändert. Vollständige private Datei-/DB-Sicherung bleibt der verbindliche Notfallweg. Plugin-Deaktivierung/-Löschung darf normale Seiten, Medien oder Darstellung nicht entfernen.
 
-**Machbarkeit:** Dieses eine ZIP ist innerhalb der vorhandenen Architektur grundsätzlich möglich. Es ist noch keine getestete Installationszusage. Sollte die reale Testinstallation eine zusätzliche Installationskomponente oder Architekturabweichung erfordern, wird diese **vor Umsetzung** erläutert und freigegeben. Keine stillschweigende dauerhafte Pluginabhängigkeit.
+**Machbarkeit:** Dieses eine ZIP ist innerhalb der vorhandenen Architektur grundsätzlich möglich. Die geprüfte Implementierung ist im Abschlussbericht belegt; daraus folgt keine pauschale Installationszusage für unbekannte Produktionsänderungen. Sollte die reale Testinstallation eine zusätzliche Installationskomponente oder Architekturabweichung erfordern, wird diese **vor Umsetzung** erläutert und freigegeben. Keine stillschweigende dauerhafte Pluginabhängigkeit.
 
 ## Gestaltungsvorschau jetzt
 
@@ -63,7 +67,7 @@ Separate wegwerfbare WordPress-Installation mit Twenty Twenty-Five und aktuellem
 - Rücknahme nach unverändertem und redaktionell bearbeitetem Zustand sowie vollständigen privaten Wiederherstellungsweg prüfen.
 - Desktop/Tablet/Smartphone; echte Safari-Geräteabnahme durch Betreiber, sofern hier kein echtes Gerät zur Verfügung steht.
 
-Erst nach diesen Prüfungen gibt es ein als funktionsfähig bezeichnetes, versioniertes ZIP samt genauer Installations- und Pflegeanleitung. Bis dahin: **Designentwurf/Installationskonzept, kein fertiges WordPress-Update.**
+Das geprüfte versionierte ZIP samt Installations- und Pflegeanleitung liegt jetzt vor. Der aktuelle Abschlussbericht trennt bestandene isolierte Prüfungen von noch offenen Betreiberabnahmen. **Keine Live-Installation vor ausdrücklicher Freigabe.**
 
 
 ## Abschluss der Designstufe

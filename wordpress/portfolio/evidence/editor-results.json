@@ -1,0 +1,8 @@
+{
+  "tests": [
+    "visual-text-book-data-author-shop-cover-audio-edit-save-reload",
+    "editor-replaced-audio-actually-plays-through-real-theme-player",
+    "production-service-and-personal-note-editable",
+    "fourth-detail-created-via-native-unsynced-pattern-without-code"
+  ]
+}

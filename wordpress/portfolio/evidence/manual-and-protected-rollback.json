@@ -1,0 +1,9 @@
+{
+    "tests": [
+        "unknown-home-anchor-keeps-home-byte-identical-and-provides-native-link-pattern",
+        "rollback-with-edited-theme-stops-before-removing-required-files-or-pages",
+        "dependent-additional-page-prevents-destructive-rollback",
+        "edited-page-prevents-rollback-and-retains-all-connected-content"
+    ],
+    "state": "rollback_blocked"
+}

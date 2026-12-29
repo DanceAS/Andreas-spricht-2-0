@@ -1,0 +1,9 @@
+{
+    "tests": [
+        "interrupted-after-native-save-has-recoverable-expected-signature-and-no-lock",
+        "concurrent-home-edit-stops-link-insertion-and-is-preserved",
+        "resume-after-two-failures-preserves-native-pages-and-media-without-duplicates",
+        "pristine-rollback-restores-theme-and-removes-only-inserted-link-preserving-later-home-edit"
+    ],
+    "state": "rolled_back"
+}

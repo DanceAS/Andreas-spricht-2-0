@@ -1,0 +1,39 @@
+{
+  "liveSiteTouched": false,
+  "tests": [
+    "admin-zip-install-and-activation-do-not-change-existing-content",
+    "preflight-collisions-permissions-backup-and-regular-design-entries",
+    "real-admin-preflight-and-installation",
+    "manual-home-author-footer-media-legal-settings-byte-preservation",
+    "existing-original-cover-reused-with-custom-alt-preserved",
+    "wordpress-responsive-layout-card-tracks-and-real-theme-audio-play-pause-seek",
+    "all-new-pages-valid-native-blocks-in-visual-gutenberg-editor",
+    "visual-editor-text-save-and-reload"
+  ],
+  "pages": {
+    "overview": {
+      "id": 43,
+      "url": "http://127.0.0.1:8890/hoerbuecher/"
+    },
+    "die-letzte-vorstellung": {
+      "id": 44,
+      "url": "http://127.0.0.1:8890/hoerbuecher/die-letzte-vorstellung/",
+      "sampleDuration": 68.62525
+    },
+    "dialoge-hoeherer-art": {
+      "id": 45,
+      "url": "http://127.0.0.1:8890/hoerbuecher/dialoge-hoeherer-art/",
+      "sampleDuration": 264.56325
+    },
+    "watschlawanen": {
+      "id": 46,
+      "url": "http://127.0.0.1:8890/hoerbuecher/watschlawanen/",
+      "sampleDuration": 98.089002
+    },
+    "pattern-card": 47,
+    "pattern-detail": 48,
+    "pattern-link": 49
+  },
+  "zipSha256": "5f8d0a1fbf317d9ffa2bdb151ab0837ef94026aa79ecb83445c802fe35d80b52",
+  "packageVersion": "1.0.0"
+}
